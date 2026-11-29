@@ -5,6 +5,7 @@ public partial class ResizeableComponent : Node
 	private int resizeBorderThickness = 5;
     private bool isResizeEnabled = false;
 	private DisplayServer.WindowResizeEdge? currentResizeEdge;
+	private Vector2I cachedSize = Vector2I.Zero;
 
 	public override void _Ready()
 	{
@@ -33,6 +34,7 @@ public partial class ResizeableComponent : Node
 					currentResizeEdge = estimatedResizeEdge;
 					this.SetPhysicsProcess(true);
 					isResizeEnabled = true;
+					cachedSize = GetWindow().Position + GetWindow().Size;
 				}
 
 			}
@@ -178,6 +180,17 @@ public partial class ResizeableComponent : Node
 
 				break;
 
+		}
+
+
+		// Решение бага, когда резайс за левый и верхний край при достижении минимального размера окна
+		// Начинал просто перемещать окно, вместо отсутствия действий.
+		if (
+			GetWindow().MinSize.Y > rootSize.Y
+			|| GetWindow().MinSize.X > rootSize.X
+			)
+		{
+			return;
 		}
 
 		GetTree().Root.Position = rootPos;

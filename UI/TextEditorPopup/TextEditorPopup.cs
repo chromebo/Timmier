@@ -107,7 +107,7 @@ public partial class TextEditorPopup : MarginContainer
 		textEditHolder.GlobalPosition =
 			new Vector2(selectedLabel.GlobalPosition.X, GetGlobalMousePosition().Y - textEdit.Size.Y / 2)
 			/ GetWindow().ContentScaleFactor;
-		textEdit.Text = selectedLabel.Text;
+		textEdit.Text = currentEditingLabelType == TimerCard.EditableLabelType.Name ? card.data.Name : card.data.Description ;
 		
 		this.Show();
 		textEdit.GrabFocus();

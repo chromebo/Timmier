@@ -59,17 +59,12 @@ public partial class ProgramHeader : MarginContainer
             isMaximized = !isMaximized;
             if (isMaximized)
             {
-                lastWindowedPos = GetTree().Root.Position;
-                lastWindowedSize = GetTree().Root.Size;
+                ToMaximized();
             }
             else
             {
-                GetTree().Root.Position = lastWindowedPos;
-                GetTree().Root.Size = lastWindowedSize;
+                ToWindowed();
             }
-            GetTree().Root.Mode = isMaximized
-                ? Window.ModeEnum.Maximized
-                : Window.ModeEnum.Windowed;
         };
         quitButton.Pressed += () => visibilityControllerLink.Close();
         dragHandlerControl.GuiInput += DragWindow;
@@ -85,9 +80,9 @@ public partial class ProgramHeader : MarginContainer
     {
         if (isWindowMove)
         {
+            GetTree().Root.Position = DisplayServer.MouseGetPosition() - offsetByMouse;
             // Резервный вариант
-            // GetTree().Root.Position = DisplayServer.MouseGetPosition() - offsetByMouse;
-            DisplayServer.WindowStartDrag();
+            // DisplayServer.WindowStartDrag();
         }
     }
 
@@ -99,7 +94,24 @@ public partial class ProgramHeader : MarginContainer
             {
                 isWindowMove = true;
                 this.SetProcess(true);
-                offsetByMouse = (Vector2I)GetGlobalMousePosition();
+
+                // Исправляет баг, что при перемещении максимизированного окна, то не становилось оконным
+                // И сверху того, подгоняет смещение мыши при перемещении окна от максимизированного окна
+                // на интерполированную позицию в оконном режиме. 
+                if (isMaximized)
+                {
+                    var VPmouseRatio = (GetViewport().GetMousePosition() / GetViewport().GetVisibleRect().Size);
+                    isMaximized = false;
+                    ToWindowed();
+
+                    var VPmousePos = (Vector2I)(GetViewport().GetVisibleRect().Size * VPmouseRatio);
+                    offsetByMouse = (Vector2I)VPmousePos;
+                }
+                else
+                {
+                    offsetByMouse = (Vector2I)GetGlobalMousePosition();
+                }
+
             }
             else
             {
@@ -107,5 +119,21 @@ public partial class ProgramHeader : MarginContainer
                 this.SetProcess(false);
             }
         }
+    }
+
+    private void ToWindowed()
+    {
+        GetWindow().Mode = Window.ModeEnum.Windowed;
+        GetWindow().Position = lastWindowedPos;
+        GetWindow().Size = lastWindowedSize;
+    }
+    
+    private void ToMaximized()
+    {
+        lastWindowedPos = GetTree().Root.Position;
+        lastWindowedSize = GetTree().Root.Size;
+        GetWindow().Mode = Window.ModeEnum.Maximized;
+        // Фикс бага белой полосы сверху при максимайзе приложения
+        GetWindow().Size = new Vector2I(GetWindow().Size.X, GetWindow().Size.Y + 2);
     }
 }
