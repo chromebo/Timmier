@@ -1,0 +1,1178 @@
+[gd_scene format=3 uid="uid://b8eo7h7xeh0av"]
+
+[ext_resource type="Script" uid="uid://f2eoouromkej" path="res://UI/ProgramHeader/ProgramHeader.cs" id="1_glv2v"]
+[ext_resource type="Script" uid="uid://bwwp2feaa121o" path="res://Main.cs" id="1_trn2v"]
+[ext_resource type="Script" uid="uid://cru5b5d0qmieg" path="res://UI/TimerCon/TimerCon.cs" id="2_fos0i"]
+[ext_resource type="PackedScene" uid="uid://c07srt1c23126" path="res://UI/TimerCard/TimerCard.tscn" id="2_uu6xs"]
+[ext_resource type="PackedScene" uid="uid://crkty5jbmngxy" path="res://UI/Notification/Notification.tscn" id="2_wkp8b"]
+[ext_resource type="Theme" uid="uid://dh27blp5fm1lh" path="res://UI/UITheme.tres" id="3_20pc6"]
+[ext_resource type="Script" uid="uid://bo734ta10ctnr" path="res://UI/TextEditorPopup/TextEditorPopup.cs" id="3_cm0pq"]
+[ext_resource type="Resource" uid="uid://cokmf7xeoue5o" path="res://Links/EditorLinks/TextEditor/TextEditorLink.tres" id="4_fos0i"]
+[ext_resource type="Texture2D" uid="uid://c3cs0k4n3k7qg" path="res://Assets/settings.png" id="5_bg4s2"]
+[ext_resource type="Script" uid="uid://fghjo24q14yx" path="res://UI/TimeEditorPopup/TimeEditorPopup.cs" id="6_3dxm6"]
+[ext_resource type="Texture2D" uid="uid://cs0idmbaq3lqb" path="res://Assets/minimize.png" id="6_5tuhn"]
+[ext_resource type="Texture2D" uid="uid://cru4c5wng2tul" path="res://Assets/maximize.png" id="7_5tuhn"]
+[ext_resource type="Resource" uid="uid://c7w5vca3l6ton" path="res://Links/EditorLinks/TimeEditorLink.tres" id="7_lgr22"]
+[ext_resource type="Texture2D" uid="uid://lqrq5rsstb7r" path="res://Assets/close.png" id="8_devvj"]
+[ext_resource type="Script" uid="uid://dlfec66rulrd0" path="res://Components/ResizeableComponent.cs" id="9_03owx"]
+[ext_resource type="Script" uid="uid://bxcj5334mekva" path="res://UI/TimerContextMenu/TimerContextMenu.cs" id="11_5vvyt"]
+[ext_resource type="Script" uid="uid://bwoxnj7cbb3q6" path="res://Links/EditorLinks/TimerEditorLink.cs" id="11_40n85"]
+[ext_resource type="Resource" uid="uid://ba2opoe35t0b" path="res://Links/EditorLinks/TimerContextMenu.tres" id="12_c6i3y"]
+[ext_resource type="Script" uid="uid://c61gqurpsx56l" path="res://UI/DebugLog/DebugLog.cs" id="14_c2ibq"]
+[ext_resource type="Script" uid="uid://b2l84ssf55lf2" path="res://UI/AddTimePopup/AddTimePopup.cs" id="17_5tuhn"]
+[ext_resource type="Texture2D" uid="uid://hac4dplu6v0l" path="res://Assets/duplicate.png" id="17_w3rk5"]
+[ext_resource type="Resource" uid="uid://b71cmlltcrc7q" path="res://Links/EditorLinks/AddTimeEditor.tres" id="18_2gh4u"]
+[ext_resource type="Texture2D" uid="uid://ccfqfa7lpryi4" path="res://Assets/delete.png" id="18_5mvff"]
+[ext_resource type="Texture2D" uid="uid://2hl6cp7crhto" path="res://Assets/plus.png" id="19_oye8v"]
+[ext_resource type="Texture2D" uid="uid://c74e37f0cfgox" path="res://Assets/read-only.png" id="20_40n85"]
+[ext_resource type="Script" uid="uid://xblptu36e5ti" path="res://Components/VisibilityController.cs" id="21_3b0ty"]
+[ext_resource type="Texture2D" uid="uid://ceqek1676j0cf" path="res://Assets/mute.png" id="21_gb15f"]
+[ext_resource type="Texture2D" uid="uid://b2l142p6vfvgf" path="res://Assets/icon.svg" id="22_bg4s2"]
+[ext_resource type="Resource" uid="uid://lj5kbp1l4v0" path="res://Links/VisibilityControllerLink.tres" id="22_hhcpw"]
+[ext_resource type="Texture2D" uid="uid://c4vr5o8sd6ute" path="res://Assets/undo.png" id="22_sph85"]
+[ext_resource type="Texture2D" uid="uid://b26inkeymawib" path="res://Assets/terminal.png" id="24_vi5kq"]
+[ext_resource type="Texture2D" uid="uid://bd8cc8tekd86l" path="res://Assets/Hexpand.png" id="25_5mvff"]
+[ext_resource type="Script" uid="uid://dqkc6fkdhf4f1" path="res://UI/CommandEditorPopup/CommandEditorPopup.cs" id="25_oye8v"]
+[ext_resource type="Resource" uid="uid://dipaunuq7lyuq" path="res://Links/EditorLinks/CommandEditorLink.tres" id="26_gb15f"]
+[ext_resource type="Texture2D" uid="uid://cmitneyghcg3o" path="res://Assets/Hcollapse.png" id="28_o7g6l"]
+[ext_resource type="PackedScene" uid="uid://dt2dokipqwcax" path="res://UI/CommandEditorPopup/PresetButton.tscn" id="30_vi5kq"]
+[ext_resource type="Script" uid="uid://cw0dokun1lk8a" path="res://UI/SettingsPopup/SettingsPopup.cs" id="32_5mkgo"]
+[ext_resource type="Resource" uid="uid://4v1h3g0kvs7i" path="res://Links/SettingsLink.tres" id="33_3ccbu"]
+
+[sub_resource type="DPITexture" id="DPITexture_bg4s2"]
+_source = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>
+<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 112.045 112.045\">
+  <defs>
+    <style>
+      .cls-1{fill:url(#linear-gradient-1);stroke:#000000;stroke-miterlimit:10}
+      .cls-2{fill:none;stroke:url(#linear-gradient-2);stroke-width:8;stroke-miterlimit:10}
+      .cls-3{fill:url(#linear-gradient-3)}
+      .cls-4{fill:url(#linear-gradient-4)}
+      .cls-5{fill:url(#linear-gradient-5);stroke:url(#linear-gradient-6);stroke-width:8;stroke-miterlimit:10}
+    </style>
+    <linearGradient id=\"linear-gradient-1\" x1=\"0\" y1=\"0\" x2=\"112.045\" y2=\"112.045\" gradientUnits=\"userSpaceOnUse\">
+      <stop offset=\"0\" stop-color=\"#00391b\"/>
+      <stop offset=\"1\" stop-color=\"#001018\"/>
+    </linearGradient>
+    <linearGradient id=\"linear-gradient-2\" x1=\"16.511\" y1=\"69.627\" x2=\"95.534\" y2=\"42.417\" gradientUnits=\"userSpaceOnUse\">
+      <stop offset=\"0\" stop-color=\"#a2a8a4\"/>
+      <stop offset=\"1\" stop-color=\"#514a4d\"/>
+    </linearGradient>
+    <linearGradient id=\"linear-gradient-3\" x1=\"35.875\" y1=\"83.996\" x2=\"76.164\" y2=\"80.471\" gradientUnits=\"userSpaceOnUse\">
+      <stop offset=\"0\" stop-color=\"#007050\"/>
+      <stop offset=\"1\" stop-color=\"#009279\"/>
+    </linearGradient>
+    <linearGradient id=\"linear-gradient-4\" x1=\"36.462\" y1=\"42.799\" x2=\"75.577\" y2=\"39.376\" gradientUnits=\"userSpaceOnUse\">
+      <stop offset=\"0\" stop-color=\"#007050\"/>
+      <stop offset=\"1\" stop-color=\"#009279\"/>
+    </linearGradient>
+    <linearGradient id=\"linear-gradient-5\" x1=\"82.909\" y1=\"35.077\" x2=\"82.909\" y2=\"35.077\" gradientUnits=\"userSpaceOnUse\">
+      <stop offset=\"0\" stop-color=\"#007050\"/>
+      <stop offset=\"1\" stop-color=\"#009279\"/>
+    </linearGradient>
+    <linearGradient id=\"linear-gradient-6\" x1=\"78.65\" y1=\"35.374\" x2=\"87.167\" y2=\"34.779\" gradientUnits=\"userSpaceOnUse\">
+      <stop offset=\"0\" stop-color=\"#a2a8a4\"/>
+      <stop offset=\"1\" stop-color=\"#514a4d\"/>
+    </linearGradient>
+  </defs>
+  <title>document.svg</title>
+  <g id=\"Layer_1\" data-name=\"Layer 1\">
+    <path d=\"M20.452 0 L91.593 0 C102.888 0 112.045 9.157 112.045 20.452 L112.045 91.593 C112.045 102.888 102.888 112.045 91.593 112.045 L20.452 112.045 C9.157 112.045 0 102.888 0 91.593 L0 20.452 C0 9.157 9.157 0 20.452 0 Z\" class=\"cls-1\"/>
+    <g>
+      <path d=\"M33.14 32.98 L33.14 10.761 C33.14 10.197 33.596 9.74 34.16 9.74 L77.885 9.74 C78.448 9.74 78.905 10.197 78.905 10.761 L78.905 32.98 C78.905 33.252 78.796 33.514 78.602 33.705 L56.022 56.022 L33.443 33.705 C33.249 33.514 33.14 33.252 33.14 32.98 Z M33.441 78.341 L56.022 56.022 L78.604 78.341 C78.797 78.532 78.905 78.792 78.905 79.063 L78.905 101.29 C78.905 101.85 78.451 102.305 77.89 102.305 L34.154 102.305 C33.594 102.305 33.14 101.85 33.14 101.29 L33.14 79.063 C33.14 78.792 33.248 78.532 33.441 78.341 Z\" class=\"cls-2\"/>
+      <path d=\"M37.13 83.132 L60.531 66.132 L74.91 80.344 L74.91 83.199 L74.91 98.335 L37.13 98.335 L37.13 83.199 L37.297 83.199 Z\" class=\"cls-3\"/>
+      <path d=\"M37.13 31.744 L74.91 31.744 L56.022 50.431 Z\" class=\"cls-4\"/>
+      <path d=\"M82.909 35.077\" class=\"cls-5\"/>
+    </g>
+  </g>
+</svg>
+"
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_rxg2q"]
+
+[sub_resource type="Resource" id="Resource_sph85"]
+script = ExtResource("11_40n85")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dtglo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f5g0x"]
+bg_color = Color(0.09599554, 0.11319769, 0.1338397, 1)
+border_width_bottom = 4
+border_color = Color(0.06469657, 0.06469653, 0.06469646, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bg4s2"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_u0ya7"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_gb15f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ccbu"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+bg_color = Color(0.06323084, 0.08902333, 0.10440961, 0.7607843)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+
+[node name="Main" type="Node" unique_id=1787275935]
+script = ExtResource("1_trn2v")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1500608857]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("3_20pc6")
+theme_type_variation = &"GeneralPanel"
+
+[node name="Container" type="VBoxContainer" parent="PanelContainer" unique_id=1092386510]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ProgramHeader" type="MarginContainer" parent="PanelContainer/Container" unique_id=555849428 node_paths=PackedStringArray("minimizeButton", "resizeButton", "quitButton", "winButtonHolder", "dragHandlerControl", "settingsButton")]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+script = ExtResource("1_glv2v")
+visibilityControllerLink = ExtResource("22_hhcpw")
+settingsLink = ExtResource("33_3ccbu")
+minimizeButton = NodePath("HBoxContainer/MarginContainer/WinButtonHolder/Minimize")
+resizeButton = NodePath("HBoxContainer/MarginContainer/WinButtonHolder/Resize")
+quitButton = NodePath("HBoxContainer/MarginContainer/WinButtonHolder/Quit")
+winButtonHolder = NodePath("HBoxContainer/MarginContainer/WinButtonHolder")
+dragHandlerControl = NodePath("HBoxContainer")
+settingsButton = NodePath("HBoxContainer/MarginContainer/ButtonHolder/Settings")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/Container/ProgramHeader" unique_id=301904609]
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/Container/ProgramHeader/HBoxContainer" unique_id=161554117]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/Container/ProgramHeader/HBoxContainer/MarginContainer2" unique_id=1862992000]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/Container/ProgramHeader/HBoxContainer/MarginContainer2/HBoxContainer" unique_id=1489469286]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+texture = SubResource("DPITexture_bg4s2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="PanelContainer/Container/ProgramHeader/HBoxContainer/MarginContainer2/HBoxContainer" unique_id=103938054]
+layout_mode = 2
+text = "Timmier"
+
+[node name="MarginContainer" type="HBoxContainer" parent="PanelContainer/Container/ProgramHeader/HBoxContainer" unique_id=2050627267]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="ButtonHolder" type="HBoxContainer" parent="PanelContainer/Container/ProgramHeader/HBoxContainer/MarginContainer" unique_id=1903045611]
+layout_mode = 2
+
+[node name="Settings" type="Button" parent="PanelContainer/Container/ProgramHeader/HBoxContainer/MarginContainer/ButtonHolder" unique_id=47689213]
+modulate = Color(0.42745098, 0.48235294, 0.53333336, 1)
+custom_minimum_size = Vector2(30, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.3, 1.3)
+icon = ExtResource("5_bg4s2")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="WinButtonHolder" type="HBoxContainer" parent="PanelContainer/Container/ProgramHeader/HBoxContainer/MarginContainer" unique_id=1197168863]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="Minimize" type="Button" parent="PanelContainer/Container/ProgramHeader/HBoxContainer/MarginContainer/WinButtonHolder" unique_id=1965396462]
+modulate = Color(0.42745098, 0.48235294, 0.53333336, 1)
+custom_minimum_size = Vector2(30, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.3, 1.3)
+icon = ExtResource("6_5tuhn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Resize" type="Button" parent="PanelContainer/Container/ProgramHeader/HBoxContainer/MarginContainer/WinButtonHolder" unique_id=1529606005]
+modulate = Color(0.42745098, 0.48235294, 0.53333336, 1)
+custom_minimum_size = Vector2(30, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.3, 1.3)
+icon = ExtResource("7_5tuhn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Quit" type="Button" parent="PanelContainer/Container/ProgramHeader/HBoxContainer/MarginContainer/WinButtonHolder" unique_id=868869412]
+modulate = Color(0.42745098, 0.48235294, 0.53333336, 1)
+custom_minimum_size = Vector2(30, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.3, 1.3)
+icon = ExtResource("8_devvj")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/Container" unique_id=593882500]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 0
+theme_override_styles/separator = SubResource("StyleBoxLine_rxg2q")
+
+[node name="Body" type="MarginContainer" parent="PanelContainer/Container" unique_id=1208051764]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ScrollCon" type="ScrollContainer" parent="PanelContainer/Container/Body" unique_id=365417053 node_paths=PackedStringArray("addNewButton", "timerCardCon")]
+layout_mode = 2
+script = ExtResource("2_fos0i")
+textEditorLink = ExtResource("4_fos0i")
+timeEditorLink = SubResource("Resource_sph85")
+addNewButton = NodePath("Vbox/PanelContainer/AddNew")
+timerCardScene = ExtResource("2_uu6xs")
+timerCardCon = NodePath("Vbox/TimerCon")
+
+[node name="Vbox" type="VBoxContainer" parent="PanelContainer/Container/Body/ScrollCon" unique_id=1360077709]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TimerCon" type="VBoxContainer" parent="PanelContainer/Container/Body/ScrollCon/Vbox" unique_id=2115107925]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/Container/Body/ScrollCon/Vbox" unique_id=2094692285]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_dtglo")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/Container/Body/ScrollCon/Vbox/PanelContainer" unique_id=887728292]
+modulate = Color(0.65975165, 0.7145674, 0.7823485, 1)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.695, 0.695)
+mouse_filter = 2
+texture = ExtResource("19_oye8v")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AddNew" type="Button" parent="PanelContainer/Container/Body/ScrollCon/Vbox/PanelContainer" unique_id=2031288109]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme = ExtResource("3_20pc6")
+theme_type_variation = &"BorderButton"
+icon_alignment = 1
+expand_icon = true
+
+[node name="Footer" type="MarginContainer" parent="PanelContainer/Container" unique_id=149321593]
+layout_mode = 2
+
+[node name="TextEditorPopup" type="MarginContainer" parent="." unique_id=2125044493 node_paths=PackedStringArray("textEdit", "textEditHolder", "submitButton")]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+script = ExtResource("3_cm0pq")
+link = ExtResource("4_fos0i")
+textEdit = NodePath("TextEditHolder/Vbox/TextEdit")
+textEditHolder = NodePath("TextEditHolder")
+submitButton = NodePath("TextEditHolder/Vbox/Submit")
+
+[node name="TextEditHolder" type="PanelContainer" parent="TextEditorPopup" unique_id=799254569]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("3_20pc6")
+theme_type_variation = &"AdditionalPanel"
+
+[node name="Vbox" type="VBoxContainer" parent="TextEditorPopup/TextEditHolder" unique_id=1282135803]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="TextEdit" type="TextEdit" parent="TextEditorPopup/TextEditHolder/Vbox" unique_id=615643520]
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_f5g0x")
+text = "dfdffdfggdfgdfgdfgdfdfsdsfsdff"
+wrap_mode = 1
+
+[node name="Submit" type="Button" parent="TextEditorPopup/TextEditHolder/Vbox" unique_id=1115446404]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme = ExtResource("3_20pc6")
+theme_type_variation = &"BorderButton"
+text = "editor_submit"
+
+[node name="TimeEditorPopup" type="MarginContainer" parent="." unique_id=249565885 node_paths=PackedStringArray("generalCon", "tabContainer", "submitButton", "fastCon", "fastGridCon", "button5Min", "button30Min", "button1Hour", "button8Hour", "button12Hour", "button1Day", "button7Day", "button2Week", "button1Mon", "relativeCon", "relDaySpin", "relHourSpin", "relMinSpin", "relSecSpin", "absoluteCon", "absYearSpin", "absMonthOption", "absDaySpin", "absHourSpin", "absMinSpin", "absSecSpin", "repeatHideableCon", "repeatOption", "timeTypeOption", "timeTypeValueSpin")]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+script = ExtResource("6_3dxm6")
+link = ExtResource("7_lgr22")
+generalCon = NodePath("GeneralCon")
+tabContainer = NodePath("GeneralCon/VBoxContainer/TabContainer")
+submitButton = NodePath("GeneralCon/VBoxContainer/Submit")
+fastCon = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast")
+fastGridCon = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast/Hbox/FastGridCon")
+button5Min = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast/Hbox/FastGridCon/+5 Minutes")
+button30Min = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast/Hbox/FastGridCon/+30 Minutes")
+button1Hour = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast/Hbox/FastGridCon/+1 Hour")
+button8Hour = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast/Hbox/FastGridCon/+8 Hour")
+button12Hour = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast/Hbox/FastGridCon/+12 Hour")
+button1Day = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast/Hbox/FastGridCon/+1 Day")
+button7Day = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast/Hbox/FastGridCon/+7 Day")
+button2Week = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast/Hbox/FastGridCon/+2 Weeks")
+button1Mon = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast/Hbox/FastGridCon/+1 Month")
+relativeCon = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_relative")
+relDaySpin = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_relative/Vbox/HBoxContainer/RelativeDaysSpin")
+relHourSpin = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_relative/Vbox/HBoxContainer/RelativeHoursSpin")
+relMinSpin = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_relative/Vbox/HBoxContainer/RelativeMinutesSpin")
+relSecSpin = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_relative/Vbox/HBoxContainer/RelativeSecondsSpin")
+absoluteCon = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_absolute")
+absYearSpin = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_absolute/Con/VBoxContainer/Date/YearOption")
+absMonthOption = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_absolute/Con/VBoxContainer/Date/MonthOption")
+absDaySpin = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_absolute/Con/VBoxContainer/Date/DayOption")
+absHourSpin = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_absolute/Con/VBoxContainer2/Time/AbsoluteHoursSpin")
+absMinSpin = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_absolute/Con/VBoxContainer2/Time/AbsoluteMinutesSpin")
+absSecSpin = NodePath("GeneralCon/VBoxContainer/TabContainer/time_editor_tab_absolute/Con/VBoxContainer2/Time/AbsoluteSecondsSpin")
+repeatHideableCon = NodePath("GeneralCon/VBoxContainer/RepeatableCon/RepeatHideableCon")
+repeatOption = NodePath("GeneralCon/VBoxContainer/RepeatableCon/HBoxContainer/RepeatOption")
+timeTypeOption = NodePath("GeneralCon/VBoxContainer/RepeatableCon/RepeatHideableCon/RepeatTimeOption")
+timeTypeValueSpin = NodePath("GeneralCon/VBoxContainer/RepeatableCon/RepeatHideableCon/RepeatValueSpin")
+
+[node name="GeneralCon" type="PanelContainer" parent="TimeEditorPopup" unique_id=401460229]
+custom_minimum_size = Vector2(400, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("3_20pc6")
+theme_type_variation = &"AdditionalPanel"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TimeEditorPopup/GeneralCon" unique_id=59223455]
+layout_mode = 2
+
+[node name="TabContainer" type="TabContainer" parent="TimeEditorPopup/GeneralCon/VBoxContainer" unique_id=832726614]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_bg4s2")
+current_tab = 2
+use_hidden_tabs_for_min_size = true
+
+[node name="time_editor_tab_fast" type="MarginContainer" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer" unique_id=355482320]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+metadata/_tab_index = 0
+
+[node name="Hbox" type="VBoxContainer" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast" unique_id=1472389315]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast/Hbox" unique_id=269037193]
+layout_mode = 2
+text = "time_editor_from_now"
+
+[node name="FastGridCon" type="GridContainer" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast/Hbox" unique_id=118037798]
+layout_mode = 2
+columns = 3
+
+[node name="+5 Minutes" type="Button" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast/Hbox/FastGridCon" unique_id=688070558]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_u0ya7")
+text = "+5 Minutes"
+
+[node name="+30 Minutes" type="Button" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast/Hbox/FastGridCon" unique_id=177263214]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_u0ya7")
+text = "+30 Minutes"
+
+[node name="+1 Hour" type="Button" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast/Hbox/FastGridCon" unique_id=90782536]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_u0ya7")
+text = "+1 Hour"
+
+[node name="+8 Hour" type="Button" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast/Hbox/FastGridCon" unique_id=587516629]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_u0ya7")
+text = "+8 Hour"
+
+[node name="+12 Hour" type="Button" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast/Hbox/FastGridCon" unique_id=455306336]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_u0ya7")
+text = "+12 Hour"
+
+[node name="+1 Day" type="Button" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast/Hbox/FastGridCon" unique_id=1510012483]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_u0ya7")
+text = "+1 Day"
+
+[node name="+7 Day" type="Button" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast/Hbox/FastGridCon" unique_id=1514206035]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_u0ya7")
+text = "+7 Day"
+
+[node name="+2 Weeks" type="Button" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast/Hbox/FastGridCon" unique_id=284064715]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_u0ya7")
+text = "+2 Weeks"
+
+[node name="+1 Month" type="Button" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_fast/Hbox/FastGridCon" unique_id=1829351568]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_u0ya7")
+text = "+1 Month"
+
+[node name="time_editor_tab_relative" type="MarginContainer" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer" unique_id=1716537159]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+metadata/_tab_index = 1
+
+[node name="Vbox" type="VBoxContainer" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_relative" unique_id=454858375]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_relative/Vbox" unique_id=1961100181]
+layout_mode = 2
+text = "time_editor_from_now"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_relative/Vbox" unique_id=790942797]
+layout_mode = 2
+
+[node name="RelativeDaysSpin" type="SpinBox" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_relative/Vbox/HBoxContainer" unique_id=458909453]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 999999999.0
+alignment = 1
+suffix = "time_editor_days_char"
+select_all_on_focus = true
+
+[node name="RelativeHoursSpin" type="SpinBox" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_relative/Vbox/HBoxContainer" unique_id=2017837616]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 999999999.0
+alignment = 1
+suffix = "time_editor_hours_char"
+select_all_on_focus = true
+
+[node name="RelativeMinutesSpin" type="SpinBox" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_relative/Vbox/HBoxContainer" unique_id=463201201]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 999999999.0
+alignment = 1
+suffix = "time_editor_minutes_char"
+select_all_on_focus = true
+
+[node name="RelativeSecondsSpin" type="SpinBox" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_relative/Vbox/HBoxContainer" unique_id=582118878]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 999999999.0
+alignment = 1
+suffix = "time_editor_seconds_char"
+select_all_on_focus = true
+
+[node name="time_editor_tab_absolute" type="MarginContainer" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer" unique_id=1092703798]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+metadata/_tab_index = 2
+
+[node name="Con" type="VBoxContainer" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_absolute" unique_id=40749211]
+layout_mode = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_absolute/Con" unique_id=2095597579]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_absolute/Con/VBoxContainer" unique_id=123355040]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "time_editor_date"
+
+[node name="Date" type="HBoxContainer" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_absolute/Con/VBoxContainer" unique_id=1628029060]
+layout_mode = 2
+
+[node name="YearOption" type="SpinBox" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_absolute/Con/VBoxContainer/Date" unique_id=662752486]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 2025.0
+max_value = 9999.0
+value = 2025.0
+alignment = 1
+suffix = "time_editor_years_char"
+select_all_on_focus = true
+
+[node name="MonthOption" type="OptionButton" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_absolute/Con/VBoxContainer/Date" unique_id=753068770]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DayOption" type="SpinBox" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_absolute/Con/VBoxContainer/Date" unique_id=460447622]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 31.0
+alignment = 1
+suffix = "time_editor_days_char"
+select_all_on_focus = true
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_absolute/Con" unique_id=876542386]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_absolute/Con/VBoxContainer2" unique_id=767337103]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "time_editor_time"
+
+[node name="Time" type="HBoxContainer" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_absolute/Con/VBoxContainer2" unique_id=1383878335]
+layout_mode = 2
+
+[node name="AbsoluteHoursSpin" type="SpinBox" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_absolute/Con/VBoxContainer2/Time" unique_id=1005527285]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 24.0
+alignment = 1
+suffix = "time_editor_hours_char"
+select_all_on_focus = true
+
+[node name="AbsoluteMinutesSpin" type="SpinBox" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_absolute/Con/VBoxContainer2/Time" unique_id=1888646185]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 60.0
+alignment = 1
+suffix = "time_editor_minutes_char"
+select_all_on_focus = true
+
+[node name="AbsoluteSecondsSpin" type="SpinBox" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer/time_editor_tab_absolute/Con/VBoxContainer2/Time" unique_id=1486587973]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 60.0
+alignment = 1
+suffix = "time_editor_seconds_char"
+select_all_on_focus = true
+
+[node name="RepeatableCon" type="VBoxContainer" parent="TimeEditorPopup/GeneralCon/VBoxContainer" unique_id=1144419763]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TimeEditorPopup/GeneralCon/VBoxContainer/RepeatableCon" unique_id=2126504704]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TimeEditorPopup/GeneralCon/VBoxContainer/RepeatableCon/HBoxContainer" unique_id=835739220]
+layout_mode = 2
+text = "time_editor_repeat"
+
+[node name="RepeatOption" type="OptionButton" parent="TimeEditorPopup/GeneralCon/VBoxContainer/RepeatableCon/HBoxContainer" unique_id=59384314]
+custom_minimum_size = Vector2(130, 30)
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="RepeatHideableCon" type="HBoxContainer" parent="TimeEditorPopup/GeneralCon/VBoxContainer/RepeatableCon" unique_id=93745387]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TimeEditorPopup/GeneralCon/VBoxContainer/RepeatableCon/RepeatHideableCon" unique_id=1357588136]
+layout_mode = 2
+text = "time_editor_every"
+
+[node name="RepeatValueSpin" type="SpinBox" parent="TimeEditorPopup/GeneralCon/VBoxContainer/RepeatableCon/RepeatHideableCon" unique_id=1289266022]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RepeatTimeOption" type="OptionButton" parent="TimeEditorPopup/GeneralCon/VBoxContainer/RepeatableCon/RepeatHideableCon" unique_id=1776967798]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Submit" type="Button" parent="TimeEditorPopup/GeneralCon/VBoxContainer" unique_id=90293186]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("3_20pc6")
+theme_type_variation = &"BorderButton"
+text = "editor_submit"
+
+[node name="TimerContextMenu" type="Control" parent="." unique_id=1315585882 node_paths=PackedStringArray("popupMenu")]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("11_5vvyt")
+link = ExtResource("12_c6i3y")
+popupMenu = NodePath("PopupMenu")
+duplicateTexture = ExtResource("17_w3rk5")
+deleteTexture = ExtResource("18_5mvff")
+addTexture = ExtResource("19_oye8v")
+readonlyTexture = ExtResource("20_40n85")
+muteTexture = ExtResource("21_gb15f")
+resetTexture = ExtResource("22_sph85")
+setCommandTexture = ExtResource("24_vi5kq")
+
+[node name="PopupMenu" type="PopupMenu" parent="TimerContextMenu" unique_id=1625931277]
+oversampling_override = 1.0
+size = Vector2i(200, 91)
+theme = ExtResource("3_20pc6")
+
+[node name="AddTimePopup" type="MarginContainer" parent="." unique_id=1794701015 node_paths=PackedStringArray("generalCon", "slider", "AddedTimeType", "addTimeLabel", "submitButton")]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("17_5tuhn")
+link = ExtResource("18_2gh4u")
+generalCon = NodePath("PanelContainer")
+slider = NodePath("PanelContainer/MarginContainer/VBoxContainer/HSlider")
+AddedTimeType = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/AddedTimeType")
+addTimeLabel = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/AddedTime")
+submitButton = NodePath("PanelContainer/MarginContainer/VBoxContainer/Submit")
+
+[node name="PanelContainer" type="PanelContainer" parent="AddTimePopup" unique_id=566461672]
+custom_minimum_size = Vector2(350, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("3_20pc6")
+theme_type_variation = &"GeneralPanel"
+
+[node name="MarginContainer" type="MarginContainer" parent="AddTimePopup/PanelContainer" unique_id=1554863342]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AddTimePopup/PanelContainer/MarginContainer" unique_id=504498201]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="AddTimePopup/PanelContainer/MarginContainer/VBoxContainer" unique_id=733015838]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="AddTimePopup/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=88636813]
+layout_mode = 2
+text = "add_editor_add"
+
+[node name="AddedTime" type="Label" parent="AddTimePopup/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1825113698]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "[9999]"
+
+[node name="AddedTimeType" type="OptionButton" parent="AddTimePopup/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=803634712]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="AddTimePopup/PanelContainer/MarginContainer/VBoxContainer" unique_id=538997335]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+min_value = 1.0
+max_value = 120.0
+value = 1.0
+
+[node name="MarginContainer" type="MarginContainer" parent="AddTimePopup/PanelContainer/MarginContainer/VBoxContainer/HSlider" unique_id=1154071989]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_bottom = 40
+
+[node name="Label" type="Label" parent="AddTimePopup/PanelContainer/MarginContainer/VBoxContainer/HSlider/MarginContainer" unique_id=1596975903]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "1"
+
+[node name="Label2" type="Label" parent="AddTimePopup/PanelContainer/MarginContainer/VBoxContainer/HSlider/MarginContainer" unique_id=46885494]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "120"
+
+[node name="Submit" type="Button" parent="AddTimePopup/PanelContainer/MarginContainer/VBoxContainer" unique_id=1728863927]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme = ExtResource("3_20pc6")
+theme_type_variation = &"BorderButton"
+text = "editor_submit"
+
+[node name="CommandEditorPopup" type="MarginContainer" parent="." unique_id=1845939084 node_paths=PackedStringArray("generalCon", "closeButton", "getFilePathButton", "copyToClipBoardButton", "getFilePathView", "setCwdButton", "setCwdView", "commandEdit", "submitButton", "expandableCon", "expandButton", "presetCon", "newPresetNameEdit", "newPresetSaveButton", "fileDialog")]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("25_oye8v")
+link = ExtResource("26_gb15f")
+generalCon = NodePath("GeneralCon")
+closeButton = NodePath("GeneralCon/MarginContainer/Close")
+getFilePathButton = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer2/HBoxContainer/GetPath")
+copyToClipBoardButton = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer2/HBoxContainer/CopyToClipboard")
+getFilePathView = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer2/PathView")
+setCwdButton = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer3/SetCwd")
+setCwdView = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer3/CwdView")
+commandEdit = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/CommandEdit")
+submitButton = NodePath("GeneralCon/MarginContainer/VBoxContainer/Apply")
+expandableCon = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/ExpandableCon")
+expandButton = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer/Expand")
+presetCon = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/ExpandableCon/ScrollContainer/PresetCon")
+collapseTexture = ExtResource("28_o7g6l")
+expandTexture = ExtResource("25_5mvff")
+newPresetNameEdit = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/ExpandableCon/VBoxContainer/NewPresetEdit")
+newPresetSaveButton = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/ExpandableCon/VBoxContainer/Save")
+presetsButtonGroup = SubResource("ButtonGroup_gb15f")
+presetButtonScene = ExtResource("30_vi5kq")
+fileDialog = NodePath("FileDialog")
+
+[node name="GeneralCon" type="PanelContainer" parent="CommandEditorPopup" unique_id=817502889]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("3_20pc6")
+theme_type_variation = &"GeneralPanel"
+
+[node name="MarginContainer" type="MarginContainer" parent="CommandEditorPopup/GeneralCon" unique_id=1875237914]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CommandEditorPopup/GeneralCon/MarginContainer" unique_id=2124981620]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer" unique_id=1683839069]
+custom_minimum_size = Vector2(424, 0)
+layout_mode = 2
+
+[node name="ExpandableCon" type="VBoxContainer" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer" unique_id=497639258]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/ExpandableCon" unique_id=2067653900]
+layout_mode = 2
+text = "command_editor_presets"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/ExpandableCon" unique_id=1254858926]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PresetCon" type="VBoxContainer" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/ExpandableCon/ScrollContainer" unique_id=1340885760]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/ExpandableCon/ScrollContainer/PresetCon" unique_id=1098609771]
+layout_mode = 2
+text = "[preset_1]"
+
+[node name="Button2" type="Button" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/ExpandableCon/ScrollContainer/PresetCon" unique_id=1075297563]
+layout_mode = 2
+text = "[preset_1]"
+
+[node name="Button3" type="Button" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/ExpandableCon/ScrollContainer/PresetCon" unique_id=575179870]
+layout_mode = 2
+text = "[preset_1]"
+text_overrun_behavior = 3
+autowrap_mode = 3
+
+[node name="Button4" type="Button" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/ExpandableCon/ScrollContainer/PresetCon" unique_id=590499163]
+layout_mode = 2
+text = "[preset_1]"
+
+[node name="Button5" type="Button" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/ExpandableCon/ScrollContainer/PresetCon" unique_id=1538839259]
+layout_mode = 2
+text = "[preset_1]"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/ExpandableCon" unique_id=229867507]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/ExpandableCon/VBoxContainer" unique_id=207789325]
+layout_mode = 2
+text = "command_editor_preset_name_setting"
+
+[node name="NewPresetEdit" type="LineEdit" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/ExpandableCon/VBoxContainer" unique_id=502560873]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "command_editor_input_name"
+
+[node name="Save" type="Button" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/ExpandableCon/VBoxContainer" unique_id=1226799806]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "command_editor_save"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer" unique_id=642353101]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=268615137]
+layout_mode = 2
+
+[node name="Expand" type="Button" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=157033815]
+modulate = Color(0.6955578, 0.79996765, 0.882116, 1)
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2.115, 2.115)
+offset_transform_visual_only = false
+toggle_mode = true
+icon = ExtResource("25_5mvff")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="Label" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=393376890]
+layout_mode = 2
+text = "command_editor_text_edit_header"
+
+[node name="CommandEdit" type="TextEdit" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1606248209]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+placeholder_text = "command_editor_input_here"
+wrap_mode = 1
+
+[node name="HBoxContainer2" type="VBoxContainer" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=93183857]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer2" unique_id=573843677]
+layout_mode = 2
+
+[node name="GetPath" type="Button" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer2/HBoxContainer" unique_id=1817608432]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "command_editor_get_file_path"
+
+[node name="CopyToClipboard" type="Button" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer2/HBoxContainer" unique_id=1993479355]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "command_editor_copy"
+
+[node name="PathView" type="LineEdit" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer2" unique_id=1985165812]
+layout_mode = 2
+size_flags_horizontal = 3
+editable = false
+
+[node name="HBoxContainer3" type="VBoxContainer" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=71766545]
+layout_mode = 2
+
+[node name="SetCwd" type="Button" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer3" unique_id=1499457456]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "command_editor_set_cwd"
+
+[node name="CwdView" type="LineEdit" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer3" unique_id=1455352480]
+layout_mode = 2
+size_flags_horizontal = 3
+editable = false
+
+[node name="Apply" type="Button" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer" unique_id=187469388]
+custom_minimum_size = Vector2(120, 40)
+layout_mode = 2
+theme = ExtResource("3_20pc6")
+theme_type_variation = &"BorderButton"
+text = "editor_submit"
+
+[node name="Close" type="Button" parent="CommandEditorPopup/GeneralCon/MarginContainer" unique_id=903832003]
+modulate = Color(0.4627451, 0.5647059, 0.6745098, 1)
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+icon = ExtResource("8_devvj")
+flat = true
+expand_icon = true
+
+[node name="FileDialog" type="FileDialog" parent="CommandEditorPopup" unique_id=395095574]
+oversampling_override = 1.0
+dialog_hide_on_ok = true
+access = 2
+use_native_dialog = true
+
+[node name="SettingsPopup" type="MarginContainer" parent="." unique_id=485986613 node_paths=PackedStringArray("generalCon", "closeButton", "isDebugLogEnabledCheck", "isKeepInTrayCheck", "languageOption", "submitButton")]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("32_5mkgo")
+link = ExtResource("33_3ccbu")
+generalCon = NodePath("../TimeEditorPopup/GeneralCon")
+closeButton = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/Close")
+isDebugLogEnabledCheck = NodePath("GeneralCon/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2/IsDebugLogCheck")
+isKeepInTrayCheck = NodePath("GeneralCon/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer3/IsKeepInTray")
+languageOption = NodePath("GeneralCon/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer4/LanguageOption")
+submitButton = NodePath("GeneralCon/MarginContainer/VBoxContainer/Submit")
+
+[node name="GeneralCon" type="PanelContainer" parent="SettingsPopup" unique_id=980341987]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("3_20pc6")
+theme_type_variation = &"GeneralPanel"
+
+[node name="MarginContainer" type="MarginContainer" parent="SettingsPopup/GeneralCon" unique_id=1895590426]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsPopup/GeneralCon/MarginContainer" unique_id=1667328649]
+layout_mode = 2
+
+[node name="HBoxContainer" type="MarginContainer" parent="SettingsPopup/GeneralCon/MarginContainer/VBoxContainer" unique_id=1558407460]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1676629492]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "settings_title"
+
+[node name="Close" type="Button" parent="SettingsPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer" unique_id=510455842]
+modulate = Color(0.5411134, 0.631077, 0.74106574, 1)
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 8
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.5, 1.5)
+offset_transform_visual_only = false
+icon = ExtResource("8_devvj")
+flat = true
+expand_icon = true
+
+[node name="MarginContainer" type="MarginContainer" parent="SettingsPopup/GeneralCon/MarginContainer/VBoxContainer" unique_id=1023125762]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsPopup/GeneralCon/MarginContainer/VBoxContainer/MarginContainer" unique_id=969571776]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="SettingsPopup/GeneralCon/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1488429260]
+layout_mode = 2
+
+[node name="IsDebugLogCheck" type="CheckButton" parent="SettingsPopup/GeneralCon/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1902212173]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="SettingsPopup/GeneralCon/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2/IsDebugLogCheck" unique_id=390188422]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "settings_debug_log_check"
+vertical_alignment = 1
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="SettingsPopup/GeneralCon/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=742938551]
+layout_mode = 2
+
+[node name="IsKeepInTray" type="CheckButton" parent="SettingsPopup/GeneralCon/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=377097583]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="SettingsPopup/GeneralCon/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer3/IsKeepInTray" unique_id=435872975]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "settings_keep_in_tray_check"
+vertical_alignment = 1
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="SettingsPopup/GeneralCon/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=511557498]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsPopup/GeneralCon/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1527634634]
+layout_mode = 2
+text = "settings_language"
+
+[node name="LanguageOption" type="OptionButton" parent="SettingsPopup/GeneralCon/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1911885895]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="Submit" type="Button" parent="SettingsPopup/GeneralCon/MarginContainer/VBoxContainer" unique_id=1710650831]
+layout_mode = 2
+theme = ExtResource("3_20pc6")
+theme_type_variation = &"BorderButton"
+text = "editor_submit"
+
+[node name="DebugLog" type="VBoxContainer" parent="." unique_id=627840144 node_paths=PackedStringArray("_editNode", "expandButton", "clearButton")]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 0
+script = ExtResource("14_c2ibq")
+_editNode = NodePath("TextEdit")
+expandButton = NodePath("HBoxContainer/Expand")
+clearButton = NodePath("HBoxContainer/Clear")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DebugLog" unique_id=428080200]
+layout_mode = 2
+
+[node name="Expand" type="Button" parent="DebugLog/HBoxContainer" unique_id=1283238464]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 1
+text = "debug_log_title"
+
+[node name="Clear" type="Button" parent="DebugLog/HBoxContainer" unique_id=866351912]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "debug_log_clear"
+
+[node name="TextEdit" type="TextEdit" parent="DebugLog" unique_id=795277556]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/read_only = SubResource("StyleBoxFlat_3ccbu")
+placeholder_text = "debug_log_placeholder"
+editable = false
+wrap_mode = 1
+
+[node name="Window" type="Window" parent="." unique_id=354627449]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+oversampling_override = 1.0
+position = Vector2i(0, 36)
+visible = false
+unresizable = true
+borderless = true
+always_on_top = true
+transparent = true
+unfocusable = true
+popup_wm_hint = true
+
+[node name="Label" type="Label" parent="Window" unique_id=400757681]
+custom_minimum_size = Vector2(100, 100)
+offset_right = 40.0
+offset_bottom = 23.0
+text = "SDGSDPGPSDGKSDPOgPSDOGdsggdsgsddsgsdgsdgdsg"
+autowrap_mode = 3
+
+[node name="OSAssoctiated" type="Node" parent="." unique_id=885147353]
+
+[node name="ResizeableComponent" type="Node" parent="OSAssoctiated" unique_id=1058430701]
+script = ExtResource("9_03owx")
+
+[node name="VisibilityController" type="Node" parent="OSAssoctiated" unique_id=972267010 node_paths=PackedStringArray("trayIcon", "trayIconContextMenu")]
+script = ExtResource("21_3b0ty")
+link = ExtResource("22_hhcpw")
+trayIcon = NodePath("StatusIndicator")
+trayIconContextMenu = NodePath("TrayIconContextMenu")
+
+[node name="StatusIndicator" type="StatusIndicator" parent="OSAssoctiated/VisibilityController" unique_id=447866352]
+icon = ExtResource("22_bg4s2")
+
+[node name="TrayIconContextMenu" type="PopupMenu" parent="OSAssoctiated/VisibilityController" unique_id=1869448850]
+oversampling_override = 1.0
+size = Vector2i(100, 40)
+always_on_top = true
+force_native = true
+theme = ExtResource("3_20pc6")
+
+[node name="Notification" parent="OSAssoctiated" unique_id=657889894 instance=ExtResource("2_wkp8b")]
+position = Vector2i(0, 36)
+visible = false

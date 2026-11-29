@@ -1,0 +1,96 @@
+id,ru_RU,en_US
+
+month_january,Январь,January
+month_february,Февраль,February
+month_march,Март,March
+month_april,Апрель,April
+month_may,Май,May
+month_june,Июнь,June
+month_july,Июль,July
+month_august,Август,August
+month_september,Сентябрь,September
+month_october,Октябрь,October
+month_november,Ноябрь,November
+month_december,Декабрь,December
+
+time_type_seconds,Секунды,Seconds
+time_type_minutes,Минуты,Minutes
+time_type_hours,Часы,Hours
+time_type_days,Дни,Days
+time_type_weeks,Недели,Weeks
+time_type_months,Месяцы,Months
+
+editor_submit,Применить,Apply
+
+time_editor_tab_fast,Быстро,Fast
+time_editor_tab_relative,Относительно,Relative
+time_editor_tab_absolute,Абсолютно,Absolute
+
+time_editor_repeat,Повторять:,Repeat:
+time_editor_every,Каждые:,Every:
+time_editor_from_now,От текущего момента:,From now:
+
+time_editor_date,Дата:,Date:
+time_editor_time,Время:,Time:
+
+time_editor_years_char,г,y
+time_editor_days_char,д,d
+time_editor_hours_char,ч,h
+time_editor_minutes_char,м,m
+time_editor_seconds_char,с,c
+
+time_editor_repeat_oneshot,Одноразово,Oneshot
+time_editor_repeat_fixed_schedule,Периодически,By schedule
+time_editor_repeat_action_based,По действию,By action
+
+command_editor_save,Сохранить,Save
+command_editor_preset_name_setting,Имя пресета:,Preset name:
+command_editor_input_here,Вставьте вашу консольную команду сюда,Input your terminal command here
+command_editor_text_edit_header,Команда:,Command:
+command_editor_presets,Пресеты:,Presets:
+command_editor_set_cwd,Выбрать рабочую папку,Set Working Dictionary
+command_editor_get_file_path,Получить путь файла,Get File path
+command_editor_input_name,Имя,Name,
+command_editor_copy,Копировать,Copy 
+
+settings_title,Настройки,Settings
+settings_debug_log_check,Включить дебаг лог,Enable debug log,
+settings_keep_in_tray_check,Оставлять в трее при закрытии,Enable keep in tray
+settings_language,Язык,Language
+
+add_editor_add,Добавить,Add
+
+oper_delete,Удалить,Delete
+oper_blockediting,Отключить редактирование,Block editing
+oper_duplicate,Дублировать,Duplicate
+oper_mute,Заглушить,Mute
+oper_reset,Сбросить,Reset
+oper_add,Добавить время,Add time
+oper_setcommand,Назначить команду,Set Command
+
+timer_card_base_timer_name,Таймер,Timer
+timer_card_base_timer_desc,Ваше описание таймера здесь,Your timer description here 
+timer_card_done,Завершить,Done
+timer_card_copy,копия,copy
+timer_card_is_muted,Заглушено,Muted
+timer_card_is_readonly,Только для чтения,Readonly
+timer_card_oneshot,Одноразовый,Oneshot
+timer_card_fixed_schedule,Повторяется по расписанию,Repeat by schedule,
+timer_card_action_based,Повторяется по действию,Repeat by action
+timer_card_current_command,Текущая команда:,Current Command:
+timer_card_command_setuped,Команда установлена,Command setuped
+timer_card_overdue_times,Количество просрочек таймера,Overdue times
+
+notification_single_expired_title,истёк!,expired!
+notification_multi_expired_title,Несколько ({0}) таймеров истекло!,Multiple ({0}) timers expired!
+notification_multi_expired_desc,Проверьте Timmier!,Check Timmier!
+notification_open_app,Открыть,Open
+notification_delete,Удалить,Delete
+notification_done,Завершить,Done
+
+debug_log_title,Лог,Log
+debug_log_placeholder,Здесь будет показан результат исполнения ваших команд,Here will be shown output of execution your commands,
+debug_log_clear,Очистить,Clear
+
+
+

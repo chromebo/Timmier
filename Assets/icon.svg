@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 112.045 112.045">
+  <defs>
+    <style>
+      .cls-1{fill:url(#linear-gradient-1);stroke:#000000;stroke-miterlimit:10}
+      .cls-2{fill:none;stroke:url(#linear-gradient-2);stroke-width:8;stroke-miterlimit:10}
+      .cls-3{fill:url(#linear-gradient-3)}
+      .cls-4{fill:url(#linear-gradient-4)}
+      .cls-5{fill:url(#linear-gradient-5);stroke:url(#linear-gradient-6);stroke-width:8;stroke-miterlimit:10}
+    </style>
+    <linearGradient id="linear-gradient-1" x1="0" y1="0" x2="112.045" y2="112.045" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00391b"/>
+      <stop offset="1" stop-color="#001018"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="16.511" y1="69.627" x2="95.534" y2="42.417" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a2a8a4"/>
+      <stop offset="1" stop-color="#514a4d"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-3" x1="35.875" y1="83.996" x2="76.164" y2="80.471" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#007050"/>
+      <stop offset="1" stop-color="#009279"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-4" x1="36.462" y1="42.799" x2="75.577" y2="39.376" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#007050"/>
+      <stop offset="1" stop-color="#009279"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-5" x1="82.909" y1="35.077" x2="82.909" y2="35.077" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#007050"/>
+      <stop offset="1" stop-color="#009279"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-6" x1="78.65" y1="35.374" x2="87.167" y2="34.779" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a2a8a4"/>
+      <stop offset="1" stop-color="#514a4d"/>
+    </linearGradient>
+  </defs>
+  <title>document.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M20.452 0 L91.593 0 C102.888 0 112.045 9.157 112.045 20.452 L112.045 91.593 C112.045 102.888 102.888 112.045 91.593 112.045 L20.452 112.045 C9.157 112.045 0 102.888 0 91.593 L0 20.452 C0 9.157 9.157 0 20.452 0 Z" class="cls-1"/>
+    <g>
+      <path d="M33.14 32.98 L33.14 10.761 C33.14 10.197 33.596 9.74 34.16 9.74 L77.885 9.74 C78.448 9.74 78.905 10.197 78.905 10.761 L78.905 32.98 C78.905 33.252 78.796 33.514 78.602 33.705 L56.022 56.022 L33.443 33.705 C33.249 33.514 33.14 33.252 33.14 32.98 Z M33.441 78.341 L56.022 56.022 L78.604 78.341 C78.797 78.532 78.905 78.792 78.905 79.063 L78.905 101.29 C78.905 101.85 78.451 102.305 77.89 102.305 L34.154 102.305 C33.594 102.305 33.14 101.85 33.14 101.29 L33.14 79.063 C33.14 78.792 33.248 78.532 33.441 78.341 Z" class="cls-2"/>
+      <path d="M37.13 83.132 L60.531 66.132 L74.91 80.344 L74.91 83.199 L74.91 98.335 L37.13 98.335 L37.13 83.199 L37.297 83.199 Z" class="cls-3"/>
+      <path d="M37.13 31.744 L74.91 31.744 L56.022 50.431 Z" class="cls-4"/>
+      <path d="M82.909 35.077" class="cls-5"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://crkty5jbmngxy"]
+
+[ext_resource type="Script" uid="uid://co0hetkb1mdw4" path="res://UI/Notification/Notification.cs" id="1_g01nr"]
+[ext_resource type="Theme" uid="uid://dh27blp5fm1lh" path="res://UI/UITheme.tres" id="2_b8n4e"]
+[ext_resource type="Resource" uid="uid://lj5kbp1l4v0" path="res://Links/VisibilityControllerLink.tres" id="2_lo1qb"]
+[ext_resource type="AudioStream" uid="uid://diroak13fag1a" path="res://Assets/calm-sound-of-the-appearance-in-the-system.mp3" id="2_nl63k"]
+[ext_resource type="Texture2D" uid="uid://lqrq5rsstb7r" path="res://Assets/close.png" id="4_a68c8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u0ya7"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.08565002, 0.09309169, 0.14611852, 0.87058824)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="Notification" type="Window" unique_id=657889894 node_paths=PackedStringArray("contentCon", "doneButton", "deleteButton", "openAppButton", "hiddenOpenAppButton", "hideButton", "titleLabel", "descLabel", "audio")]
+transparent_bg = true
+oversampling_override = 1.0
+size = Vector2i(400, 150)
+borderless = true
+transparent = true
+unfocusable = true
+popup_wm_hint = true
+minimize_disabled = true
+maximize_disabled = true
+script = ExtResource("1_g01nr")
+visibilityControllerLink = ExtResource("2_lo1qb")
+contentCon = NodePath("PanelContainer")
+doneButton = NodePath("PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/Done")
+deleteButton = NodePath("PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/Delete")
+openAppButton = NodePath("PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/OpenApp")
+hiddenOpenAppButton = NodePath("PanelContainer/MarginContainer/HiddenOpen")
+hideButton = NodePath("PanelContainer/MarginContainer/Hide")
+titleLabel = NodePath("PanelContainer/HBoxContainer/VBoxContainer/Title")
+descLabel = NodePath("PanelContainer/HBoxContainer/VBoxContainer/Desc")
+audio = NodePath("AudioStreamPlayer")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=395652641]
+custom_minimum_size = Vector2(400, 150)
+custom_maximum_size = Vector2(-1, 150)
+offset_right = 309.0
+offset_bottom = 125.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_u0ya7")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=112989182]
+layout_mode = 2
+
+[node name="Icon" type="ColorRect" parent="PanelContainer/HBoxContainer" unique_id=1851466795]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+color = Color(1, 0.508118, 0.6789469, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=1435185714]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="RichTextLabel" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1237906420]
+layout_mode = 2
+bbcode_enabled = true
+text = "[u] Shit happened [/u]"
+fit_content = true
+
+[node name="Desc" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=812406021]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.74978, 0.74978, 0.7497799, 1)
+theme_override_font_sizes/font_size = 14
+text = "Will you do some?"
+autowrap_mode = 3
+text_overrun_behavior = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=16324402]
+layout_mode = 2
+size_flags_vertical = 10
+alignment = 1
+
+[node name="Done" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1514793855]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_b8n4e")
+theme_type_variation = &"BorderButton"
+text = "notification_done"
+
+[node name="Delete" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=486361423]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_b8n4e")
+theme_type_variation = &"BorderButton"
+text = "notification_delete"
+
+[node name="OpenApp" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=2036918140]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_b8n4e")
+theme_type_variation = &"BorderButton"
+text = "notification_open_app"
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=243199545]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_bottom = 34
+
+[node name="HiddenOpen" type="Button" parent="PanelContainer/MarginContainer" unique_id=1302295574]
+layout_mode = 2
+flat = true
+
+[node name="Hide" type="Button" parent="PanelContainer/MarginContainer" unique_id=957927253]
+modulate = Color(0.47058824, 0.53333336, 0.6784314, 1)
+texture_filter = 4
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.8, 0.8)
+theme = ExtResource("2_b8n4e")
+theme_type_variation = &"FlatButton"
+icon = ExtResource("4_a68c8")
+flat = true
+expand_icon = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=139390103]
+stream = ExtResource("2_nl63k")
+max_polyphony = 2

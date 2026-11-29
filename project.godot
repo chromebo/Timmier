@@ -1,0 +1,75 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Timmier"
+run/main_scene="uid://b8eo7h7xeh0av"
+config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
+run/max_fps=60
+run/low_processor_mode=true
+boot_splash/show_image=false
+config/icon="uid://b2l142p6vfvgf"
+config/windows_native_icon="res://Assets/icon.ico"
+
+[audio]
+
+buses/default_bus_layout="uid://b51c7o2u0e5bj"
+
+[display]
+
+window/size/viewport_width=450
+window/size/viewport_height=600
+window/size/borderless=true
+window/size/transparent=true
+window/energy_saving/keep_screen_on=false
+window/subwindows/embed_subwindows=false
+window/stretch/aspect="expand"
+window/per_pixel_transparency/allowed=true
+window/handheld/orientation=1
+
+[dotnet]
+
+project/assembly_name="Timmier"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/AndroidNotifications/plugin.cfg")
+
+[global_group]
+
+Saveable=""
+
+[input_devices]
+
+pointing/android/enable_long_press_as_right_click=true
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://Assets/Translation/translation.en_US.translation", "res://Assets/Translation/translation.ru_RU.translation")
+
+[navigation]
+
+2d/navigation_engine="Dummy"
+3d/navigation_engine="Dummy"
+
+[physics]
+
+2d/physics_engine="Dummy"
+3d/physics_engine="Dummy"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=2
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+viewport/transparent_background=true

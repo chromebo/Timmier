@@ -1,0 +1,6 @@
+[gd_resource type="Resource" format=3 uid="uid://4v1h3g0kvs7i"]
+
+[ext_resource type="Script" uid="uid://bn5q8s8yb8rgu" path="res://Links/SettingsLink.cs" id="1_ywduu"]
+
+[resource]
+script = ExtResource("1_ywduu")

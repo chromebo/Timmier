@@ -1,0 +1,6 @@
+[gd_resource type="Resource" format=3 uid="uid://dipaunuq7lyuq"]
+
+[ext_resource type="Script" uid="uid://bwoxnj7cbb3q6" path="res://Links/EditorLinks/TimerEditorLink.cs" id="1_ba7w5"]
+
+[resource]
+script = ExtResource("1_ba7w5")

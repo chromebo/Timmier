@@ -1,0 +1,314 @@
+[gd_scene format=3 uid="uid://c07srt1c23126"]
+
+[ext_resource type="Script" uid="uid://osjvcbqsclxy" path="res://UI/TimerCard/TimerCard.cs" id="1_iyd4q"]
+[ext_resource type="Theme" uid="uid://dh27blp5fm1lh" path="res://UI/UITheme.tres" id="1_jos6a"]
+[ext_resource type="Resource" uid="uid://cokmf7xeoue5o" path="res://Links/EditorLinks/TextEditor/TextEditorLink.tres" id="2_f5xwd"]
+[ext_resource type="Resource" uid="uid://c7w5vca3l6ton" path="res://Links/EditorLinks/TimeEditorLink.tres" id="3_mcuj8"]
+[ext_resource type="Texture2D" uid="uid://q3xlm4eybouj" path="res://Assets/warning.png" id="4_f5g0x"]
+[ext_resource type="Resource" uid="uid://ba2opoe35t0b" path="res://Links/EditorLinks/TimerContextMenu.tres" id="5_kad8s"]
+[ext_resource type="Resource" uid="uid://b71cmlltcrc7q" path="res://Links/EditorLinks/AddTimeEditor.tres" id="6_tl78b"]
+[ext_resource type="Texture2D" uid="uid://ckmcvbtiq2cjh" path="res://Assets/Hdots.png" id="7_k5dox"]
+[ext_resource type="Texture2D" uid="uid://c74e37f0cfgox" path="res://Assets/read-only.png" id="7_obxrq"]
+[ext_resource type="Texture2D" uid="uid://ddxqng5vychd2" path="res://Assets/Vexpand.png" id="7_scesp"]
+[ext_resource type="Texture2D" uid="uid://ceqek1676j0cf" path="res://Assets/mute.png" id="7_sq8eh"]
+[ext_resource type="Resource" uid="uid://dipaunuq7lyuq" path="res://Links/EditorLinks/CommandEditorLink.tres" id="7_udiwf"]
+[ext_resource type="Texture2D" uid="uid://do1dstp665s4k" path="res://Assets/Vcollapse.png" id="8_343ul"]
+[ext_resource type="Texture2D" uid="uid://bxde6t4b2kc04" path="res://Assets/fixedSchedule.png" id="10_s7704"]
+[ext_resource type="Texture2D" uid="uid://d0mgqkw0m1u72" path="res://Assets/actionBased.png" id="11_krro5"]
+[ext_resource type="Texture2D" uid="uid://rqnjku16jw7n" path="res://Assets/oneshot.svg" id="13_r4517"]
+[ext_resource type="Texture2D" uid="uid://b26inkeymawib" path="res://Assets/terminal.png" id="17_udiwf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u0ya7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_48m6m"]
+bg_color = Color(0.14509805, 0.16470589, 0.18431373, 1)
+border_width_bottom = 2
+border_color = Color(0.11372549, 0.13333334, 0.15294118, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="PanelContainer" type="PanelContainer" unique_id=1553445498 node_paths=PackedStringArray("indexLabel", "nameLabel", "timeLeftLabel", "descriptionLabel", "pgBar", "expandCon", "expandButton", "overdueButtonCon", "doneButton", "overdueTimesLabel", "overdueTimesCon", "muteIcon", "contextMenuButton", "readonlyIcon", "repeatIcon", "cmdIcon", "cmdView", "cmdLabel", "readonlyReminder") groups=["Saveable"]]
+offset_right = 449.0
+offset_bottom = 66.0
+mouse_filter = 1
+theme = ExtResource("1_jos6a")
+theme_type_variation = &"TimerCardPanel"
+script = ExtResource("1_iyd4q")
+textEditorLink = ExtResource("2_f5xwd")
+timeEditorLink = ExtResource("3_mcuj8")
+contextMenu = ExtResource("5_kad8s")
+addTimeEditorLink = ExtResource("6_tl78b")
+commandEditorLink = ExtResource("7_udiwf")
+indexLabel = NodePath("Vbox/HBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/Index")
+nameLabel = NodePath("Vbox/HBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/Name")
+timeLeftLabel = NodePath("Vbox/HBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2/TimeLeft")
+descriptionLabel = NodePath("Vbox/ExpandableCon/VBoxContainer/HBoxContainer/Description")
+pgBar = NodePath("Vbox/ProgressBar")
+expandCon = NodePath("Vbox/ExpandableCon")
+expandButton = NodePath("Vbox/HBoxContainer/Expand")
+expandButtonTexture = ExtResource("7_scesp")
+collapseButtonTexture = ExtResource("8_343ul")
+overdueButtonCon = NodePath("Vbox/HBoxContainer/HBoxContainer/HBoxContainer/OverdueActionsCon")
+doneButton = NodePath("Vbox/HBoxContainer/HBoxContainer/HBoxContainer/OverdueActionsCon/Done")
+overdueTimesLabel = NodePath("Vbox/ExpandableCon/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer3/OverdueTimes/Panel/HBoxContainer/OverdueTimes")
+overdueTimesCon = NodePath("Vbox/ExpandableCon/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer3/OverdueTimes")
+muteIcon = NodePath("Vbox/ExpandableCon/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer3/MuteIcon")
+contextMenuButton = NodePath("Vbox/HBoxContainer/HBoxContainer/HBoxContainer/ContextMenuCall")
+readonlyIcon = NodePath("Vbox/ExpandableCon/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer3/ReadOnlyIcon")
+repeatIcon = NodePath("Vbox/ExpandableCon/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer3/RepeatIcon")
+oneshotTexture = ExtResource("13_r4517")
+fixedScheduleTexture = ExtResource("10_s7704")
+actionBasedTexture = ExtResource("11_krro5")
+cmdIcon = NodePath("Vbox/ExpandableCon/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer3/CmdIcon")
+cmdView = NodePath("Vbox/ExpandableCon/VBoxContainer/CmdView")
+cmdLabel = NodePath("Vbox/ExpandableCon/VBoxContainer/CmdLabel")
+readonlyReminder = NodePath("Vbox/HBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ReadOnlyReminder")
+
+[node name="Vbox" type="VBoxContainer" parent="." unique_id=1318703844]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Vbox" unique_id=1416562883]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Expand" type="Button" parent="Vbox/HBoxContainer" unique_id=1682871086]
+modulate = Color(0.7254902, 0.8156863, 0.90588236, 1)
+custom_minimum_size = Vector2(35, 40)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.25, 1.25)
+toggle_mode = true
+icon = ExtResource("7_scesp")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Vbox/HBoxContainer" unique_id=112113717]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Vbox/HBoxContainer/HBoxContainer" unique_id=1250810895]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Vbox/HBoxContainer/HBoxContainer/VBoxContainer" unique_id=1026332974]
+layout_mode = 2
+
+[node name="Index" type="Label" parent="Vbox/HBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=739121712]
+layout_mode = 2
+mouse_filter = 1
+theme = ExtResource("1_jos6a")
+theme_type_variation = &"PrimaryLabel"
+text = "1."
+
+[node name="Name" type="RichTextLabel" parent="Vbox/HBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1499851379]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+bbcode_enabled = true
+text = "[u]Timer name[/u]"
+fit_content = true
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Vbox/HBoxContainer/HBoxContainer/VBoxContainer" unique_id=1538451288]
+layout_mode = 2
+
+[node name="TimeLeft" type="Label" parent="Vbox/HBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1024519415]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+mouse_filter = 1
+theme = ExtResource("1_jos6a")
+theme_type_variation = &"AdditionalLabel"
+text = "[time left]"
+vertical_alignment = 1
+
+[node name="ReadOnlyReminder" type="TextureRect" parent="Vbox/HBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1493646522]
+modulate = Color(0.47948247, 0.5571932, 0.617851, 1)
+self_modulate = Color(1.8247963, 0.31550902, 0.20371, 1)
+texture_filter = 4
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+size_flags_horizontal = 10
+offset_transform_enabled = true
+tooltip_text = "timer_card_is_readonly"
+texture = ExtResource("7_obxrq")
+expand_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Vbox/HBoxContainer/HBoxContainer" unique_id=990700293]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="OverdueActionsCon" type="PanelContainer" parent="Vbox/HBoxContainer/HBoxContainer/HBoxContainer" unique_id=558952386]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/panel = SubResource("StyleBoxEmpty_u0ya7")
+
+[node name="Done" type="Button" parent="Vbox/HBoxContainer/HBoxContainer/HBoxContainer/OverdueActionsCon" unique_id=256172691]
+custom_minimum_size = Vector2(75, 40)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 1
+theme = ExtResource("1_jos6a")
+theme_type_variation = &"AcceptButton"
+
+[node name="MarginContainer" type="MarginContainer" parent="Vbox/HBoxContainer/HBoxContainer/HBoxContainer/OverdueActionsCon" unique_id=1753422400]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Label" type="Label" parent="Vbox/HBoxContainer/HBoxContainer/HBoxContainer/OverdueActionsCon/MarginContainer" unique_id=1039696557]
+layout_mode = 2
+text = "timer_card_done"
+horizontal_alignment = 1
+
+[node name="ContextMenuCall" type="Button" parent="Vbox/HBoxContainer/HBoxContainer/HBoxContainer" unique_id=2009375893]
+modulate = Color(0.62287176, 0.71969724, 0.789504, 1)
+custom_minimum_size = Vector2(35, 25)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 3
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.1, 1.1)
+icon = ExtResource("7_k5dox")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="ExpandableCon" type="MarginContainer" parent="Vbox" unique_id=263920661]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Vbox/ExpandableCon" unique_id=1526820161]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Vbox/ExpandableCon/VBoxContainer" unique_id=1047072698]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_48m6m")
+
+[node name="MarginContainer" type="MarginContainer" parent="Vbox/ExpandableCon/VBoxContainer/PanelContainer" unique_id=1425521953]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Vbox/ExpandableCon/VBoxContainer/PanelContainer/MarginContainer" unique_id=1020409486]
+layout_mode = 2
+
+[node name="OverdueTimes" type="HBoxContainer" parent="Vbox/ExpandableCon/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer3" unique_id=581308998]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Panel" type="PanelContainer" parent="Vbox/ExpandableCon/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer3/OverdueTimes" unique_id=142493588]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+tooltip_text = "timer_card_overdue_times"
+mouse_filter = 1
+theme = ExtResource("1_jos6a")
+theme_type_variation = &"WarningPanel"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Vbox/ExpandableCon/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer3/OverdueTimes/Panel" unique_id=1373420066]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Vbox/ExpandableCon/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer3/OverdueTimes/Panel/HBoxContainer" unique_id=1926226511]
+custom_minimum_size = Vector2(0, 23)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_f5g0x")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="OverdueTimes" type="Label" parent="Vbox/ExpandableCon/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer3/OverdueTimes/Panel/HBoxContainer" unique_id=1623144064]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+theme = ExtResource("1_jos6a")
+theme_type_variation = &"WarningLabel"
+text = "[overdueTimes]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MuteIcon" type="TextureRect" parent="Vbox/ExpandableCon/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer3" unique_id=557867410]
+modulate = Color(0.47843137, 0.5568628, 0.61960787, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+tooltip_text = "timer_card_is_muted"
+texture = ExtResource("7_sq8eh")
+expand_mode = 3
+
+[node name="ReadOnlyIcon" type="TextureRect" parent="Vbox/ExpandableCon/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer3" unique_id=1446672336]
+modulate = Color(0.47948247, 0.5571932, 0.617851, 1)
+texture_filter = 4
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+tooltip_text = "timer_card_is_readonly"
+texture = ExtResource("7_obxrq")
+expand_mode = 3
+
+[node name="RepeatIcon" type="TextureRect" parent="Vbox/ExpandableCon/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer3" unique_id=1629721214]
+modulate = Color(0.47948247, 0.5571932, 0.617851, 1)
+texture_filter = 4
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("11_krro5")
+expand_mode = 3
+
+[node name="CmdIcon" type="TextureRect" parent="Vbox/ExpandableCon/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer3" unique_id=189193505]
+modulate = Color(0.47948247, 0.5571932, 0.617851, 1)
+texture_filter = 4
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.43, 1.43)
+tooltip_text = "timer_card_command_setuped"
+texture = ExtResource("17_udiwf")
+expand_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Vbox/ExpandableCon/VBoxContainer" unique_id=2132747310]
+layout_mode = 2
+
+[node name="Description" type="RichTextLabel" parent="Vbox/ExpandableCon/VBoxContainer/HBoxContainer" unique_id=1663630386]
+custom_minimum_size = Vector2(0, 13)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_colors/default_color = Color(0.56078434, 0.6039216, 0.6509804, 1)
+theme_override_font_sizes/normal_font_size = 14
+theme_override_font_sizes/bold_font_size = 14
+theme_override_font_sizes/bold_italics_font_size = 14
+theme_override_font_sizes/italics_font_size = 14
+theme_override_font_sizes/mono_font_size = 14
+text = "[description]"
+fit_content = true
+
+[node name="CmdLabel" type="Label" parent="Vbox/ExpandableCon/VBoxContainer" unique_id=726795705]
+layout_mode = 2
+theme = ExtResource("1_jos6a")
+theme_type_variation = &"AdditionalLabel"
+text = "timer_card_current_command"
+
+[node name="CmdView" type="TextEdit" parent="Vbox/ExpandableCon/VBoxContainer" unique_id=1607281515]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+editable = false
+wrap_mode = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="Vbox" unique_id=1969738744]
+custom_minimum_size = Vector2(100, 2)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 1
+theme = ExtResource("1_jos6a")
+theme_type_variation = &"TimerPGBar"
+show_percentage = false

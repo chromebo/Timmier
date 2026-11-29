@@ -1,0 +1,6 @@
+[gd_resource type="Resource" format=3 uid="uid://lj5kbp1l4v0"]
+
+[ext_resource type="Script" uid="uid://8dret6q1ce0u" path="res://Links/VisibilityControllerLink.cs" id="1_fdybu"]
+
+[resource]
+script = ExtResource("1_fdybu")

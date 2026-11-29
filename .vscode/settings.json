@@ -1,0 +1,7 @@
+{
+    "dotnet.defaultSolution": "Timmier.sln",
+    "files.exclude": {
+        "**/*.uid": true,
+        "**/*.import": true
+    },
+}

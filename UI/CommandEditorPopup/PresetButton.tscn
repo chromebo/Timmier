@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dt2dokipqwcax"]
+
+[ext_resource type="Script" uid="uid://cnioid6vcaaqy" path="res://UI/CommandEditorPopup/PresetButton.cs" id="1_6sk7g"]
+[ext_resource type="Texture2D" uid="uid://ccfqfa7lpryi4" path="res://Assets/delete.png" id="2_y5gx7"]
+
+[node name="PanelContainer" type="PanelContainer" unique_id=35741874 node_paths=PackedStringArray("selectButton", "deleteButton")]
+custom_minimum_size = Vector2(120, 0)
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_6sk7g")
+selectButton = NodePath("HBoxContainer/PresetButton")
+deleteButton = NodePath("HBoxContainer/Delete")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1455197033]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="PresetButton" type="Button" parent="HBoxContainer" unique_id=1174769661]
+custom_minimum_size = Vector2(90, 31)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+text = "[preset_1]"
+
+[node name="Delete" type="Button" parent="HBoxContainer" unique_id=465140444]
+modulate = Color(0.5235138, 0.62514627, 0.7372143, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+offset_transform_enabled = true
+mouse_filter = 1
+icon = ExtResource("2_y5gx7")
+expand_icon = true
