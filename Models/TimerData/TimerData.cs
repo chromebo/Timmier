@@ -11,7 +11,7 @@ public record TimerData
     public required DateTime AnchorTime { get; set; }
     public string Name { get; set; } = "" ;
     public string Description { get; set; } = "";
-    public TerminalCommand TerminalCommand { get; set; } = new (){ Cwd = "", Command = ""};
+    public TerminalCommand TerminalCommand { get; set; } = new (){ Cwd = "", Args = ""};
 
     public enum LaunchState
     {

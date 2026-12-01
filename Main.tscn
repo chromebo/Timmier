@@ -36,6 +36,7 @@
 [ext_resource type="Resource" uid="uid://dipaunuq7lyuq" path="res://Links/EditorLinks/CommandEditorLink.tres" id="26_gb15f"]
 [ext_resource type="Texture2D" uid="uid://cmitneyghcg3o" path="res://Assets/Hcollapse.png" id="28_o7g6l"]
 [ext_resource type="PackedScene" uid="uid://dt2dokipqwcax" path="res://UI/CommandEditorPopup/PresetButton.tscn" id="30_vi5kq"]
+[ext_resource type="Texture2D" uid="uid://chm65g1y50nau" path="res://Assets/help.png" id="32_3ccbu"]
 [ext_resource type="Script" uid="uid://cw0dokun1lk8a" path="res://UI/SettingsPopup/SettingsPopup.cs" id="32_5mkgo"]
 [ext_resource type="Resource" uid="uid://4v1h3g0kvs7i" path="res://Links/SettingsLink.tres" id="33_3ccbu"]
 
@@ -772,8 +773,7 @@ theme = ExtResource("3_20pc6")
 theme_type_variation = &"BorderButton"
 text = "editor_submit"
 
-[node name="CommandEditorPopup" type="MarginContainer" parent="." unique_id=1845939084 node_paths=PackedStringArray("generalCon", "closeButton", "getFilePathButton", "copyToClipBoardButton", "getFilePathView", "setCwdButton", "setCwdView", "commandEdit", "submitButton", "expandableCon", "expandButton", "presetCon", "newPresetNameEdit", "newPresetSaveButton", "fileDialog")]
-visible = false
+[node name="CommandEditorPopup" type="MarginContainer" parent="." unique_id=1845939084 node_paths=PackedStringArray("generalCon", "closeButton", "getPathButton", "copyToClipBoardButton", "getPathView", "setCwdButton", "setCwdEdit", "commandEdit", "submitButton", "setExeFilePathButton", "exeFileEdit", "expandableCon", "expandButton", "presetCon", "newPresetNameEdit", "newPresetSaveButton", "fileDialog")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -783,14 +783,16 @@ mouse_filter = 2
 script = ExtResource("25_oye8v")
 link = ExtResource("26_gb15f")
 generalCon = NodePath("GeneralCon")
-closeButton = NodePath("GeneralCon/MarginContainer/Close")
-getFilePathButton = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer2/HBoxContainer/GetPath")
+closeButton = NodePath("GeneralCon/MarginContainer/VBoxContainer2/Close")
+getPathButton = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer2/HBoxContainer/GetPath")
 copyToClipBoardButton = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer2/HBoxContainer/CopyToClipboard")
-getFilePathView = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer2/PathView")
+getPathView = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer2/PathView")
 setCwdButton = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer3/SetCwd")
-setCwdView = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer3/CwdView")
+setCwdEdit = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer3/CwdEdit")
 commandEdit = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/CommandEdit")
 submitButton = NodePath("GeneralCon/MarginContainer/VBoxContainer/Apply")
+setExeFilePathButton = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/VBoxContainer/SetExeFilePath")
+exeFileEdit = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/VBoxContainer/ExecutableFileEdit")
 expandableCon = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/ExpandableCon")
 expandButton = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer/Expand")
 presetCon = NodePath("GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/ExpandableCon/ScrollContainer/PresetCon")
@@ -903,11 +905,42 @@ expand_icon = true
 layout_mode = 2
 text = "command_editor_text_edit_header"
 
+[node name="VBoxContainer" type="VBoxContainer" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1775326459]
+layout_mode = 2
+
+[node name="SetExeFilePath" type="Button" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/VBoxContainer" unique_id=569817006]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "command_editor_get_exe_file_path"
+
+[node name="ExecutableFileEdit" type="LineEdit" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/VBoxContainer" unique_id=896136272]
+layout_mode = 2
+text = "cmd.exe"
+clear_button_enabled = true
+select_all_on_focus = true
+
 [node name="CommandEdit" type="TextEdit" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1606248209]
-custom_minimum_size = Vector2(300, 300)
+custom_minimum_size = Vector2(300, 200)
 layout_mode = 2
 placeholder_text = "command_editor_input_here"
 wrap_mode = 1
+
+[node name="HBoxContainer3" type="VBoxContainer" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=71766545]
+layout_mode = 2
+
+[node name="SetCwd" type="Button" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer3" unique_id=1499457456]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "command_editor_set_cwd"
+
+[node name="CwdEdit" type="LineEdit" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer3" unique_id=1455352480]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "C:\\"
+clear_button_enabled = true
+select_all_on_focus = true
 
 [node name="HBoxContainer2" type="VBoxContainer" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=93183857]
 layout_mode = 2
@@ -931,20 +964,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 editable = false
 
-[node name="HBoxContainer3" type="VBoxContainer" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=71766545]
-layout_mode = 2
-
-[node name="SetCwd" type="Button" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer3" unique_id=1499457456]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-size_flags_horizontal = 0
-text = "command_editor_set_cwd"
-
-[node name="CwdView" type="LineEdit" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer3" unique_id=1455352480]
-layout_mode = 2
-size_flags_horizontal = 3
-editable = false
-
 [node name="Apply" type="Button" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer" unique_id=187469388]
 custom_minimum_size = Vector2(120, 40)
 layout_mode = 2
@@ -952,7 +971,22 @@ theme = ExtResource("3_20pc6")
 theme_type_variation = &"BorderButton"
 text = "editor_submit"
 
-[node name="Close" type="Button" parent="CommandEditorPopup/GeneralCon/MarginContainer" unique_id=903832003]
+[node name="VBoxContainer2" type="HBoxContainer" parent="CommandEditorPopup/GeneralCon/MarginContainer" unique_id=1970735297]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer2" unique_id=1197850790]
+modulate = Color(0.4627451, 0.5647059, 0.6745098, 1)
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.7, 0.7)
+tooltip_text = "command_editor_hint"
+texture = ExtResource("32_3ccbu")
+expand_mode = 1
+
+[node name="Close" type="Button" parent="CommandEditorPopup/GeneralCon/MarginContainer/VBoxContainer2" unique_id=903832003]
 modulate = Color(0.4627451, 0.5647059, 0.6745098, 1)
 custom_minimum_size = Vector2(25, 25)
 layout_mode = 2

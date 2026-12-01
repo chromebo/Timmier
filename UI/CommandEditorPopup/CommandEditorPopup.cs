@@ -14,19 +14,23 @@ public partial class CommandEditorPopup : MarginContainer
 	[Export]
 	private Button closeButton;
 	[Export]
-	private Button getFilePathButton;
+	private Button getPathButton;
 	[Export]
 	private Button copyToClipBoardButton;
 	[Export]
-	private LineEdit getFilePathView;
+	private LineEdit getPathView;
 	[Export]
 	private Button setCwdButton;
 	[Export]
-	private LineEdit setCwdView;
+	private LineEdit setCwdEdit;
 	[Export]
 	private TextEdit commandEdit;
 	[Export]
 	private Button submitButton;
+	[Export]
+	private Button setExeFilePathButton;
+	[Export]
+	private LineEdit exeFileEdit;
 
 	[Export]
 	private Container expandableCon;
@@ -52,9 +56,9 @@ public partial class CommandEditorPopup : MarginContainer
 
 	private TimerCard? currentEditing = null;
 
-	private readonly List<TerminalCommand> defaultPresets = 
+	private readonly List<TerminalCommand> defaultPresets =
 	[
-		new TerminalCommand(){Name= "shut120", Command = "shutdown /s /t 120"}
+		new TerminalCommand(){ExeFile= "cmd.exe", Name= "shut120", Args = "/c shutdown /s /t 120"}
 	];
 
 
@@ -100,10 +104,10 @@ public partial class CommandEditorPopup : MarginContainer
 			}
 		};
 
-		getFilePathButton.Pressed += OnGetFilePathPressed;
+		getPathButton.Pressed += OnGetPathPressed;
 		setCwdButton.Pressed += OnSetCwdPressed;
-		getFilePathView.TextChanged += OnPathViewTextChanged;
-		copyToClipBoardButton.Pressed += () => DisplayServer.ClipboardSet(getFilePathView.Text);
+		setExeFilePathButton.Pressed += OnSetExeFilePathPressed;
+		copyToClipBoardButton.Pressed += () => DisplayServer.ClipboardSet(getPathView.Text);
 		copyToClipBoardButton.Visible = false;
 		
 		closeButton.Pressed += Cancel;
@@ -159,7 +163,9 @@ public partial class CommandEditorPopup : MarginContainer
 	public void Setup(TimerCard card)
 	{
 		currentEditing = card;
-		commandEdit.Text = card.data.TerminalCommand.Command;
+		exeFileEdit.Text = card.data.TerminalCommand.ExeFile;
+		commandEdit.Text = card.data.TerminalCommand.Args;
+		setCwdEdit.Text = card.data.TerminalCommand.Cwd;
 		this.Show();
 	}
 	
@@ -169,8 +175,9 @@ public partial class CommandEditorPopup : MarginContainer
 		var data = currentEditing.data;
         TerminalCommand cmd = new()
         {
-            Command = commandEdit.Text,
-            Cwd = setCwdView.Text
+        	ExeFile = exeFileEdit.Text,
+            Args = commandEdit.Text,
+            Cwd = setCwdEdit.Text
         };
         data.TerminalCommand = cmd;
 
@@ -184,9 +191,10 @@ public partial class CommandEditorPopup : MarginContainer
 	{
 		TerminalCommand cmd = new()
         {
+        	ExeFile = exeFileEdit.Text,
         	Name = newPresetNameEdit.Text,
-            Command = commandEdit.Text,
-            Cwd = setCwdView.Text
+            Args = commandEdit.Text,
+            Cwd = setCwdEdit.Text
         };
 		SaveController.Settings.SavedCommandPresets.Add(cmd);
 		SaveController.WriteSettingsSave();
@@ -216,11 +224,12 @@ public partial class CommandEditorPopup : MarginContainer
 
 	private void OnPresetPressed(PresetButton button)
 	{
-		commandEdit.Text = button.cmd.Command;
-		setCwdView.Text = button.cmd.Cwd;
+		commandEdit.Text = button.cmd.Args;
+		setCwdEdit.Text = button.cmd.Cwd;
+		exeFileEdit.Text = button.cmd.ExeFile;
 	}
 
-	private void OnGetFilePathPressed()
+	private void OnGetPathPressed()
 	{
 		fileDialog.FileMode = FileDialog.FileModeEnum.OpenAny;
 		fileDialog.FileSelected += OnPathSelected;
@@ -237,19 +246,28 @@ public partial class CommandEditorPopup : MarginContainer
 
 	private void OnCwdSelected(string text)
 	{
-		setCwdView.Text = text;
+		setCwdEdit.Text = text;
 		fileDialog.DirSelected -= OnCwdSelected;
 	}
 
 	private void OnPathSelected(string text)
 	{
-		getFilePathView.Text = text;
+		getPathView.Text = text;
+		copyToClipBoardButton.Visible = !string.IsNullOrEmpty(text);
 		fileDialog.FileSelected -= OnPathSelected;
 		fileDialog.DirSelected -= OnPathSelected;
 	}
 
-	private void OnPathViewTextChanged(string text)
+	private void OnSetExeFilePathPressed()
 	{
-		copyToClipBoardButton.Visible = !string.IsNullOrEmpty(getFilePathView.Text);
+		fileDialog.FileMode = FileDialog.FileModeEnum.OpenFile;
+		fileDialog.FileSelected += OnExeFileSelected;
+		fileDialog.Show();
+	}
+
+	private void OnExeFileSelected(string text)
+	{
+		exeFileEdit.Text = text;
+		fileDialog.FileSelected -= OnExeFileSelected;
 	}
 }

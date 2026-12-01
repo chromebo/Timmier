@@ -16,7 +16,7 @@ public static class Misc
 
 
     // Не используется. Было актуально, когда аргументы к ProcessStartInfo заполнялись через ArgumentList
-    public static List<string> ParseCommand(string cmd)
+    public static List<string> ParseArgsLine(string cmd)
     {
         List<string> res = [];
         int argStartIndex = 0;

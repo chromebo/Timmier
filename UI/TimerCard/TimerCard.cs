@@ -274,10 +274,10 @@ public partial class TimerCard : PanelContainer, ISaveable
 		muteIcon.Visible = data.IsMuted;
 		repeatIcon.Texture = launchStateToTexture[data.CurrentLaunchState];
 		repeatIcon.TooltipText = Tr(launchStateToTooltipLocale[data.CurrentLaunchState]);
-		cmdIcon.Visible = !string.IsNullOrEmpty(data.TerminalCommand.Command);
+		cmdIcon.Visible = !string.IsNullOrEmpty(data.TerminalCommand.Args);
 		cmdLabel.Visible = cmdIcon.Visible;
 		cmdView.Visible = cmdIcon.Visible;
-		cmdView.Text = $"{data.TerminalCommand.Cwd} > {data.TerminalCommand.Command}";
+		cmdView.Text = $"{data.TerminalCommand.Cwd} > {data.TerminalCommand.ExeFile} {data.TerminalCommand.Args}";
 
 
 		try
@@ -477,16 +477,14 @@ public partial class TimerCard : PanelContainer, ISaveable
 
 	public async Task Exec()
 	{
-		if (string.IsNullOrEmpty(data.TerminalCommand.Command) || OS.GetName() != "Windows")
+		if (string.IsNullOrEmpty(data.TerminalCommand.Args) || OS.GetName() != "Windows")
 			return;
 
 		try
 		{
-			DebugLog.Print($"[{DateTime.Now}]");
-			DebugLog.Print($"{data.TerminalCommand.Cwd} > {data.TerminalCommand.Command}");
 			var startInfo = new ProcessStartInfo()
 			{
-				FileName = "cmd.exe",
+				FileName = data.TerminalCommand.ExeFile,
 				UseShellExecute = false,
 				CreateNoWindow = true,
 				RedirectStandardOutput = true,
@@ -494,8 +492,11 @@ public partial class TimerCard : PanelContainer, ISaveable
 				WorkingDirectory = data.TerminalCommand.Cwd,
 				StandardErrorEncoding = System.Text.Encoding.Latin1,
 				StandardOutputEncoding = System.Text.Encoding.Latin1,
-				Arguments = $"/c {data.TerminalCommand.Command.Trim()}",
+				Arguments = $"{data.TerminalCommand.Args.Trim().Replace("\"", "\\\"")}",
 			};
+
+			DebugLog.Print($"[{DateTime.Now}]");
+			DebugLog.Print($"{data.TerminalCommand.Cwd} > {data.TerminalCommand.ExeFile} {data.TerminalCommand.Args}");
 
 			using var process = new Process { StartInfo = startInfo };
 			process.Start();
