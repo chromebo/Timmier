@@ -16,7 +16,6 @@
 [ext_resource type="Texture2D" uid="uid://lqrq5rsstb7r" path="res://Assets/close.png" id="8_devvj"]
 [ext_resource type="Script" uid="uid://dlfec66rulrd0" path="res://Components/ResizeableComponent.cs" id="9_03owx"]
 [ext_resource type="Script" uid="uid://bxcj5334mekva" path="res://UI/TimerContextMenu/TimerContextMenu.cs" id="11_5vvyt"]
-[ext_resource type="Script" uid="uid://bwoxnj7cbb3q6" path="res://Links/EditorLinks/TimerEditorLink.cs" id="11_40n85"]
 [ext_resource type="Resource" uid="uid://ba2opoe35t0b" path="res://Links/EditorLinks/TimerContextMenu.tres" id="12_c6i3y"]
 [ext_resource type="Script" uid="uid://c61gqurpsx56l" path="res://UI/DebugLog/DebugLog.cs" id="14_c2ibq"]
 [ext_resource type="Script" uid="uid://b2l84ssf55lf2" path="res://UI/AddTimePopup/AddTimePopup.cs" id="17_5tuhn"]
@@ -1009,7 +1008,7 @@ dialog_hide_on_ok = true
 access = 2
 use_native_dialog = true
 
-[node name="SettingsPopup" type="MarginContainer" parent="." unique_id=485986613 node_paths=PackedStringArray("generalCon", "closeButton", "isDebugLogEnabledCheck", "isKeepInTrayCheck", "languageOption", "submitButton")]
+[node name="SettingsPopup" type="MarginContainer" parent="." unique_id=485986613 node_paths=PackedStringArray("generalCon", "closeButton", "isDebugLogEnabledCheck", "isKeepInTrayCheck", "languageOption", "submitButton", "startupCheck")]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -1027,6 +1026,7 @@ isDebugLogEnabledCheck = NodePath("GeneralCon/MarginContainer/VBoxContainer/Marg
 isKeepInTrayCheck = NodePath("GeneralCon/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer3/IsKeepInTray")
 languageOption = NodePath("GeneralCon/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer4/LanguageOption")
 submitButton = NodePath("GeneralCon/MarginContainer/VBoxContainer/Submit")
+startupCheck = NodePath("GeneralCon/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer5/StartupCheck")
 
 [node name="GeneralCon" type="PanelContainer" parent="SettingsPopup" unique_id=980341987]
 layout_mode = 2
@@ -1074,6 +1074,24 @@ theme_override_constants/margin_bottom = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="SettingsPopup/GeneralCon/MarginContainer/VBoxContainer/MarginContainer" unique_id=969571776]
 layout_mode = 2
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="SettingsPopup/GeneralCon/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1226298535]
+layout_mode = 2
+
+[node name="StartupCheck" type="CheckButton" parent="SettingsPopup/GeneralCon/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer5" unique_id=2057837842]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="SettingsPopup/GeneralCon/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer5/StartupCheck" unique_id=1798310181]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "settings_debug_run_on_statup"
+vertical_alignment = 1
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="SettingsPopup/GeneralCon/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1488429260]
 layout_mode = 2

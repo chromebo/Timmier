@@ -1,3 +1,4 @@
+#pragma warning disable CA1416
 using System;
 using System.Linq;
 using Godot;
@@ -23,9 +24,9 @@ public partial class SettingsPopup : MarginContainer
 	private OptionButton languageOption;
 	[Export]
 	private Button submitButton;
-
-	// private Dictionary<string, Locale> engineLocaleToProjectLocale
-
+	[Export]
+	private CheckButton startupCheck;
+	private StartupHelper startupHelper;
 
 	public override void _Ready()
 	{
@@ -47,6 +48,12 @@ public partial class SettingsPopup : MarginContainer
 		{
 			isDebugLogEnabledCheck.Visible = false;
 			isKeepInTrayCheck.Visible = false;
+			startupCheck.Visible = false;
+		}
+		else if (OS.GetName() == "Windows")
+		{
+			startupCheck.Visible = true;
+			startupHelper = new();
 		}
 	}
 
@@ -102,6 +109,10 @@ public partial class SettingsPopup : MarginContainer
 		SaveController.Settings.IsKeepInTray = isKeepInTrayCheck.ButtonPressed;
 		SaveController.Settings.IsDebugLogEnabled = isDebugLogEnabledCheck.ButtonPressed;
 		SaveController.Settings.Language = (Locale)languageOption.GetSelectedId();
+		if (OS.GetName() == "Windows")
+		{
+			startupHelper.SetStartup(startupCheck.ButtonPressed);
+		}
 		SaveController.WriteSettingsSave();
 		SaveController.EmitSettingsLoaded();
 		this.Hide();
