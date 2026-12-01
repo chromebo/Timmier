@@ -1,13 +1,22 @@
-<p align=center><img src="Assets/icon.svg" alt="Логотип" width="200"></img></p>
+<p align=center><img src="Assets/icon.svg" alt="logo" width="200"></img></p>
+
+[RU](README_RU.md) | [<b>EN</b>](README.md)
 
 # Timmier
-Это простой и функциональный агрегатор таймеров, позволяющий запланировать и отслеживать свои обязательства во времени.
-Поддерживаются Windows и Android.
-На Windows дополнительно имеется возможность настроить выполнение консольных команд по истечению таймера.
+This is a simple and functional timer aggregator that you can schedule and manage responsibly. 
+Windows and Android support.
+On Windows also app provides the ability to execute console commands when the timer expires.
 # Quick Start
-- Установить Godot (mono) v.4.7.1
-- Установить .Net 9
+- Install Godot (mono) v. 4.7.1
+- Install .NET 9
+- For building Win binary Visual Studio with Workload "Desktop development with C++" is required 
+# Features
+- Set timers with different repeat conditions
+- Provide additional information (name and description) for them
+- Sending a timer expiration notification
+- Ability to run any program with arguments after a timer expires (Windows only)
 # Status
-Разработка в общем завершена, несмотря на отсутствие некоторых функций на Android. Я не вижу в них необходимости на этой платформе.
+Feature additions have been suspended, despite some features being missing from Android. Their relevance on this platform is questionable.
+Now, the current functionality is being polished and bug fixes are being implemented.
 # License
-MIT
+(с) MIT 2026
