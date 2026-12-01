@@ -141,9 +141,12 @@ public partial class TimerCon : ScrollContainer
 			indx++;
 		}
 
-		if (timerCardCon.GetChildCount() < 2)
+		if (timerCardCon.GetChildCount() <= 2)
 		{
 			this.SetPhysicsProcess(false);
+			pgBarUpdateTime = 0;
+			autoSortTime = 0;
+			autoSortPgBar.Value = 0;
 		}
 		
 	}
