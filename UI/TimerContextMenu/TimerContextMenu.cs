@@ -165,6 +165,17 @@ public partial class TimerContextMenu : Control
 
 		if (OS.GetName() == "Android")
 		{
+
+			// 
+			// Это фиксит баг, когда окно контекстного меню выходило за края экрана
+			// Предположу что это работает так:
+			// Мы можем задать сколько угодно предметов в меню, но они никак не будут менять размер.
+			// Потому что изменение размера происходит только при включении видимости меню
+			//
+			this.Show();
+			popupMenu.Show();
+
+
 			popupMenu.Position =
 			(Vector2I)(
 				(Vector2)(
@@ -172,16 +183,11 @@ public partial class TimerContextMenu : Control
 				) / GetWindow().ContentScaleFactor
 			);
 
-			// Необходимо, т.к. при первое открытие меню
-			for (int i = 0; i < 5; i++)
-			{
-				await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
-			}
-
 			var scaledPopupPos = (Vector2I)((Vector2)popupMenu.Position * GetWindow().ContentScaleFactor);
 			var scaledPopupSizePos = scaledPopupPos + (Vector2I)((Vector2)popupMenu.Size * GetWindow().ContentScaleFactor);
 
 			var screenRect = DisplayServer.ScreenGetUsableRect();
+
 
 			if (
 				screenRect.HasPoint(scaledPopupPos)

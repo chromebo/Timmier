@@ -9,7 +9,7 @@ public partial class Main : Node
 
     public override void _Ready()
     {
-        TranslationServer.SetLocale(Locale.ru_RU.ToString());
+        TranslationServer.SetLocale(OS.GetLocale());
         SaveController.LoadSave();
         SaveController.LoadSettingsSave();
         GetWindow().MinSize = new Vector2I(415, 460);
@@ -20,7 +20,6 @@ public partial class Main : Node
             GetWindow().ContentScaleFactor = 2.5f;
             AndroidNotificationsPlugin.Setup();
         }
-
     }
 
     public override void _PhysicsProcess(double delta)

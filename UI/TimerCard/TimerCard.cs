@@ -341,6 +341,7 @@ public partial class TimerCard : PanelContainer, ISaveable
 	{
 		targetTime = target;
 		startTime = start;
+		pgBar.MaxValue = ((targetTime - startTime).TotalSeconds);
 	}
 
 

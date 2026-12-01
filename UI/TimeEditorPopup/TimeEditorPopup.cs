@@ -171,10 +171,6 @@ public partial class TimeEditorPopup : MarginContainer
 
 		absYearSpin.MinValue = DateTime.UtcNow.Year;
 		absYearSpin.Value = DateTime.UtcNow.Year;
-		foreach (Months month in Enum.GetValues<Months>())
-		{
-			absMonthOption.AddItem($"{(int)month + 1} . {MonthsToLocaleKey[month]}");
-		}
 		absYearSpin.ValueChanged += (double value) =>
 		{
 			if (value % 4 == 0 && absMonthOption.GetSelectedId() == (int)Months.February)
@@ -184,11 +180,7 @@ public partial class TimeEditorPopup : MarginContainer
 		};
 		absMonthOption.ItemSelected += (long id) => absDaySpin.MaxValue = DateTime.DaysInMonth((int)absYearSpin.Value, (int)id + 1);
 		repeatOption.ItemSelected += (long id) => repeatHideableCon.Visible = id != (long)TimerData.LaunchState.OneShot;
-		
-		foreach (var type in Enum.GetValues<TimeType>())
-		{
-			timeTypeOption.AddItem(TimeTypeToLocaleKey[type], (int)type);
-		}
+
 		repeatHideableCon.Hide();
 	}
 
@@ -220,6 +212,7 @@ public partial class TimeEditorPopup : MarginContainer
 		absSecSpin.Value = nextTargetTime.Value.Second;
 
 		repeatOption.Select((int)data.CurrentLaunchState);
+		repeatHideableCon.Visible = data.CurrentLaunchState != TimerData.LaunchState.OneShot;
 		timeTypeOption.Selected = data.TypeOfTime != null ? (int)data.TypeOfTime.Value : 0;
 		timeTypeValueSpin.Value = data.TimeTypeValue;
 		this.Show();
@@ -408,6 +401,12 @@ public partial class TimeEditorPopup : MarginContainer
 		foreach (Months month in Enum.GetValues<Months>())
 		{
 			absMonthOption.AddItem($"{(int)month + 1} . {MonthsToLocaleKey[month]}");
+		}
+
+		timeTypeOption.Clear();
+		foreach (var type in Enum.GetValues<TimeType>())
+		{
+			timeTypeOption.AddItem(TimeTypeToLocaleKey[type], (int)type);
 		}
 
 		button5Min.Text = $"+5 {TimeTypeToLocaleKey[TimeType.Minutes]}";

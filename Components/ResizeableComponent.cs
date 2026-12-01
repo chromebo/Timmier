@@ -2,6 +2,8 @@ using Godot;
 
 public partial class ResizeableComponent : Node
 {
+	[Export]
+	private Container borderCon;
 	private int resizeBorderThickness = 5;
     private bool isResizeEnabled = false;
 	private DisplayServer.WindowResizeEdge? currentResizeEdge;
@@ -10,6 +12,7 @@ public partial class ResizeableComponent : Node
 	public override void _Ready()
 	{
 		this.SetPhysicsProcess(false);
+		borderCon.Visible = true;
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -46,11 +49,11 @@ public partial class ResizeableComponent : Node
 			}
 		}
 
-		if (@event is InputEventMouseMotion eventMouseMotion)
-		{
-			var estimatedResizeEdge = IsOnBorder(eventMouseMotion.Position);
-			UpdateCursor(estimatedResizeEdge);
-		}
+		// if (@event is InputEventMouseMotion eventMouseMotion)
+		// {
+			// var estimatedResizeEdge = IsOnBorder(eventMouseMotion.Position);
+			// UpdateCursor(estimatedResizeEdge);
+		// }
 	}
 	
 	public DisplayServer.WindowResizeEdge? IsOnBorder(Vector2 clickPos)
@@ -197,34 +200,39 @@ public partial class ResizeableComponent : Node
 		GetTree().Root.Size = rootSize;
 	}
 	
-	private void UpdateCursor(DisplayServer.WindowResizeEdge? edge)
-	{
-		switch (edge)
-        {
-            case DisplayServer.WindowResizeEdge.TopLeft or DisplayServer.WindowResizeEdge.BottomRight:
+
+	// 
+	// Эта версия работает не так стабильно, чем несколько control поверх всего экрана растянутые вдоль граней
+	// с предустановленным видом крусора.
+	// 
+	// private void UpdateCursor(DisplayServer.WindowResizeEdge? edge)
+	// {
+	// 	switch (edge)
+    //     {
+    //         case DisplayServer.WindowResizeEdge.TopLeft or DisplayServer.WindowResizeEdge.BottomRight:
                 
-				Input.SetDefaultCursorShape(Input.CursorShape.Fdiagsize);
-				break;
+	// 			Input.SetDefaultCursorShape(Input.CursorShape.Fdiagsize);
+	// 			break;
 
-			case DisplayServer.WindowResizeEdge.TopRight or DisplayServer.WindowResizeEdge.BottomLeft:
+	// 		case DisplayServer.WindowResizeEdge.TopRight or DisplayServer.WindowResizeEdge.BottomLeft:
 
-				Input.SetDefaultCursorShape(Input.CursorShape.Bdiagsize);
-				break;
+	// 			Input.SetDefaultCursorShape(Input.CursorShape.Bdiagsize);
+	// 			break;
 
-            case DisplayServer.WindowResizeEdge.Left or DisplayServer.WindowResizeEdge.Right:
+    //         case DisplayServer.WindowResizeEdge.Left or DisplayServer.WindowResizeEdge.Right:
                 
-				Input.SetDefaultCursorShape(Input.CursorShape.Hsize);
-				break;
+	// 			Input.SetDefaultCursorShape(Input.CursorShape.Hsize);
+	// 			break;
 
-			case DisplayServer.WindowResizeEdge.Top or DisplayServer.WindowResizeEdge.Bottom:
+	// 		case DisplayServer.WindowResizeEdge.Top or DisplayServer.WindowResizeEdge.Bottom:
                 
-				Input.SetDefaultCursorShape(Input.CursorShape.Vsize);
-				break;
+	// 			Input.SetDefaultCursorShape(Input.CursorShape.Vsize);
+	// 			break;
 
-            default:
+    //         default:
                 
-				Input.SetDefaultCursorShape(Input.CursorShape.Arrow);
-				break;
-        }
-    }
+	// 			Input.SetDefaultCursorShape(Input.CursorShape.Arrow);
+	// 			break;
+    //     }
+    // }
 }

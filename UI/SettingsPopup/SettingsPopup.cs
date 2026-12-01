@@ -93,6 +93,7 @@ public partial class SettingsPopup : MarginContainer
 
 	public void Setup()
 	{
+		OnSettingsLoaded();
 		this.Show();
 	}
 

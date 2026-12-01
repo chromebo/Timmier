@@ -90,9 +90,6 @@ _source = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_rxg2q"]
 
-[sub_resource type="Resource" id="Resource_sph85"]
-script = ExtResource("11_40n85")
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dtglo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f5g0x"]
@@ -599,7 +596,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
 size_flags_horizontal = 3
-max_value = 24.0
+max_value = 23.0
 alignment = 1
 suffix = "time_editor_hours_char"
 select_all_on_focus = true
@@ -608,7 +605,7 @@ select_all_on_focus = true
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
 size_flags_horizontal = 3
-max_value = 60.0
+max_value = 59.0
 alignment = 1
 suffix = "time_editor_minutes_char"
 select_all_on_focus = true
@@ -617,7 +614,7 @@ select_all_on_focus = true
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
 size_flags_horizontal = 3
-max_value = 60.0
+max_value = 59.0
 alignment = 1
 suffix = "time_editor_seconds_char"
 select_all_on_focus = true
@@ -1154,8 +1151,46 @@ autowrap_mode = 3
 
 [node name="OSAssoctiated" type="Node" parent="." unique_id=885147353]
 
-[node name="ResizeableComponent" type="Node" parent="OSAssoctiated" unique_id=1058430701]
+[node name="ResizeableComponent" type="Node" parent="OSAssoctiated" unique_id=1058430701 node_paths=PackedStringArray("borderCon")]
 script = ExtResource("9_03owx")
+borderCon = NodePath("BorderCon")
+
+[node name="BorderCon" type="MarginContainer" parent="OSAssoctiated/ResizeableComponent" unique_id=1520072752]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Top" type="Control" parent="OSAssoctiated/ResizeableComponent/BorderCon" unique_id=1412236523]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 1
+mouse_default_cursor_shape = 9
+
+[node name="Right" type="Control" parent="OSAssoctiated/ResizeableComponent/BorderCon" unique_id=687499485]
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 1
+mouse_default_cursor_shape = 10
+
+[node name="Bottom" type="Control" parent="OSAssoctiated/ResizeableComponent/BorderCon" unique_id=1327360932]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 1
+mouse_default_cursor_shape = 9
+
+[node name="Left" type="Control" parent="OSAssoctiated/ResizeableComponent/BorderCon" unique_id=524667191]
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 1
+mouse_default_cursor_shape = 10
 
 [node name="VisibilityController" type="Node" parent="OSAssoctiated" unique_id=972267010 node_paths=PackedStringArray("trayIcon", "trayIconContextMenu")]
 script = ExtResource("21_3b0ty")
