@@ -111,9 +111,7 @@ corner_radius_bottom_left = 5
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ccbu"]
 content_margin_left = 5.0
 content_margin_top = 5.0
-bg_color = Color(0.06323084, 0.08902333, 0.10440961, 0.7607843)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
+bg_color = Color(0.0627451, 0.09019608, 0.105882354, 1)
 
 [node name="Main" type="Node" unique_id=1787275935]
 script = ExtResource("1_trn2v")
@@ -398,7 +396,7 @@ layout_mode = 2
 [node name="TabContainer" type="TabContainer" parent="TimeEditorPopup/GeneralCon/VBoxContainer" unique_id=832726614]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_bg4s2")
-current_tab = 2
+current_tab = 1
 use_hidden_tabs_for_min_size = true
 
 [node name="time_editor_tab_fast" type="MarginContainer" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer" unique_id=355482320]
@@ -486,7 +484,6 @@ button_group = SubResource("ButtonGroup_u0ya7")
 text = "+1 Month"
 
 [node name="time_editor_tab_relative" type="MarginContainer" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer" unique_id=1716537159]
-visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
@@ -543,6 +540,7 @@ suffix = "time_editor_seconds_char"
 select_all_on_focus = true
 
 [node name="time_editor_tab_absolute" type="MarginContainer" parent="TimeEditorPopup/GeneralCon/VBoxContainer/TabContainer" unique_id=1092703798]
+visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
@@ -653,6 +651,7 @@ text = "time_editor_every"
 [node name="RepeatValueSpin" type="SpinBox" parent="TimeEditorPopup/GeneralCon/VBoxContainer/RepeatableCon/RepeatHideableCon" unique_id=1289266022]
 layout_mode = 2
 size_flags_horizontal = 3
+select_all_on_focus = true
 
 [node name="RepeatTimeOption" type="OptionButton" parent="TimeEditorPopup/GeneralCon/VBoxContainer/RepeatableCon/RepeatHideableCon" unique_id=1776967798]
 custom_minimum_size = Vector2(100, 0)
@@ -1130,7 +1129,7 @@ theme = ExtResource("3_20pc6")
 theme_type_variation = &"BorderButton"
 text = "editor_submit"
 
-[node name="DebugLog" type="VBoxContainer" parent="." unique_id=627840144 node_paths=PackedStringArray("_editNode", "expandButton", "clearButton")]
+[node name="DebugLog" type="VBoxContainer" parent="." unique_id=627840144 node_paths=PackedStringArray("_editNode", "expandButton", "clearButton", "fontSizeSpin", "resizeButton")]
 visible = false
 anchors_preset = 12
 anchor_top = 1.0
@@ -1145,6 +1144,8 @@ script = ExtResource("14_c2ibq")
 _editNode = NodePath("TextEdit")
 expandButton = NodePath("HBoxContainer/Expand")
 clearButton = NodePath("HBoxContainer/Clear")
+fontSizeSpin = NodePath("HBoxContainer/FontSize")
+resizeButton = NodePath("Resize")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="DebugLog" unique_id=428080200]
 layout_mode = 2
@@ -1161,10 +1162,23 @@ custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "debug_log_clear"
 
+[node name="FontSize" type="SpinBox" parent="DebugLog/HBoxContainer" unique_id=1071298563]
+layout_mode = 2
+max_value = 36.0
+alignment = 1
+update_on_text_changed = true
+select_all_on_focus = true
+
+[node name="Resize" type="Button" parent="DebugLog" unique_id=409826684]
+custom_maximum_size = Vector2(-1, 5)
+layout_mode = 2
+size_flags_horizontal = 3
+
 [node name="TextEdit" type="TextEdit" parent="DebugLog" unique_id=795277556]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 mouse_filter = 1
+theme_override_font_sizes/font_size = 14
 theme_override_styles/read_only = SubResource("StyleBoxFlat_3ccbu")
 placeholder_text = "debug_log_placeholder"
 editable = false

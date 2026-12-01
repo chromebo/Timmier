@@ -1,4 +1,3 @@
-using Godot;
 using System;
 using Timmier.Models;
 
@@ -39,10 +38,7 @@ public partial class ActionBasedState : ILaunchState
 			OnTimerOverdue();
 
 			if (card.data.IsMuted)
-			{
 				return;
-			}
-			
 			NotificationController.Notify(OnDonePressed, card.Delete, Data.Name, Data.Description);
 
 		}
