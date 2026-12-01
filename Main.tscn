@@ -244,14 +244,15 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="ScrollCon" type="ScrollContainer" parent="PanelContainer/Container/Body" unique_id=365417053 node_paths=PackedStringArray("addNewButton", "timerCardCon")]
+[node name="ScrollCon" type="ScrollContainer" parent="PanelContainer/Container/Body" unique_id=365417053 node_paths=PackedStringArray("addNewButton", "timerCardCon", "autoSortPgBar")]
 layout_mode = 2
 script = ExtResource("2_fos0i")
 textEditorLink = ExtResource("4_fos0i")
-timeEditorLink = SubResource("Resource_sph85")
+timeEditorLink = ExtResource("7_lgr22")
 addNewButton = NodePath("Vbox/PanelContainer/AddNew")
 timerCardScene = ExtResource("2_uu6xs")
 timerCardCon = NodePath("Vbox/TimerCon")
+autoSortPgBar = NodePath("Vbox/AutoSortPgBar")
 
 [node name="Vbox" type="VBoxContainer" parent="PanelContainer/Container/Body/ScrollCon" unique_id=1360077709]
 layout_mode = 2
@@ -260,6 +261,13 @@ size_flags_vertical = 3
 
 [node name="TimerCon" type="VBoxContainer" parent="PanelContainer/Container/Body/ScrollCon/Vbox" unique_id=2115107925]
 layout_mode = 2
+
+[node name="AutoSortPgBar" type="ProgressBar" parent="PanelContainer/Container/Body/ScrollCon/Vbox" unique_id=599775588]
+layout_mode = 2
+tooltip_text = "auto_sort_pg_bar_hint"
+max_value = 30.0
+step = 1.0
+show_percentage = false
 
 [node name="PanelContainer" type="PanelContainer" parent="PanelContainer/Container/Body/ScrollCon/Vbox" unique_id=2094692285]
 layout_mode = 2

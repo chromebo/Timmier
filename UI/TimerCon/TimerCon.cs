@@ -22,23 +22,37 @@ public partial class TimerCon : ScrollContainer
 
 	[Export]
 	private Container timerCardCon;
+	[Export]
+	private ProgressBar autoSortPgBar;
 
 	private double autoSortPeriod = 30;
+
 	private double autoSortTime = 0;
+	private double pgBarUpdatePeriod = 0.99;
+	private double pgBarUpdateTime = 0.0;
 
 	public override void _Ready()
 	{
 		SaveController.SaveLoaded += OnSaveLoaded;
 		addNewButton.Pressed += OnAddNewPressed;
+		this.SetPhysicsProcess(false);
 	}
 
 
     public override void _PhysicsProcess(double delta)
 	{
     	autoSortTime += delta;
+    	pgBarUpdateTime += delta;
+    	
+    	if (pgBarUpdateTime >= pgBarUpdatePeriod)
+		{
+			pgBarUpdateTime = 0;
+			autoSortPgBar.Value = autoSortTime;
+		}
+    	
     	if (autoSortTime >= autoSortPeriod)
 		{
-			autoSortTime = 0f;
+			autoSortTime = 0;
 			SortByTime();
 		}
 	}
@@ -62,7 +76,7 @@ public partial class TimerCon : ScrollContainer
 	}
 
 
-	private async void OnAddNewPressed()
+	private void OnAddNewPressed()
 	{
 		var card = AddCard();
 		card.EmitEdit(timeEditorLink);
@@ -101,6 +115,13 @@ public partial class TimerCon : ScrollContainer
 			};
 		}
 		node.Setup(newData, this);
+
+
+		if (timerCardCon.GetChildCount() >= 2)
+		{
+			this.SetPhysicsProcess(true);
+		}
+
 		return node;
 	}
 
@@ -118,6 +139,11 @@ public partial class TimerCon : ScrollContainer
 			}
 			child.SetIndex(indx);
 			indx++;
+		}
+
+		if (timerCardCon.GetChildCount() < 2)
+		{
+			this.SetPhysicsProcess(false);
 		}
 		
 	}
