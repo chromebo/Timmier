@@ -56,6 +56,14 @@ public partial class CommandEditorPopup : MarginContainer
 
 	private TimerCard? currentEditing = null;
 
+	private enum FileDialogMode
+	{
+		AnyPath,
+		Cwd,
+		ExeFile,
+	}
+	private FileDialogMode currentFileDialogMode;
+
 	private readonly List<TerminalCommand> defaultPresets =
 	[
 		new TerminalCommand(){ExeFile= "cmd.exe", Name= "shut120", Args = "/c shutdown /s /t 120"}
@@ -109,6 +117,8 @@ public partial class CommandEditorPopup : MarginContainer
 		setExeFilePathButton.Pressed += OnSetExeFilePathPressed;
 		copyToClipBoardButton.Pressed += () => DisplayServer.ClipboardSet(getPathView.Text);
 		copyToClipBoardButton.Visible = false;
+		fileDialog.FileSelected += OnFileSelected;
+		fileDialog.DirSelected += OnDirSelected;
 		
 		closeButton.Pressed += Cancel;
 
@@ -232,42 +242,69 @@ public partial class CommandEditorPopup : MarginContainer
 	private void OnGetPathPressed()
 	{
 		fileDialog.FileMode = FileDialog.FileModeEnum.OpenAny;
-		fileDialog.FileSelected += OnPathSelected;
-		fileDialog.DirSelected += OnPathSelected;
+		currentFileDialogMode = FileDialogMode.AnyPath;
 		fileDialog.Show();
 	}
 
 	private void OnSetCwdPressed()
 	{
 		fileDialog.FileMode = FileDialog.FileModeEnum.OpenDir;
-		fileDialog.DirSelected += OnCwdSelected;
+		currentFileDialogMode = FileDialogMode.Cwd;
 		fileDialog.Show();
 	}
 
-	private void OnCwdSelected(string text)
-	{
-		setCwdEdit.Text = text;
-		fileDialog.DirSelected -= OnCwdSelected;
-	}
-
-	private void OnPathSelected(string text)
-	{
-		getPathView.Text = text;
-		copyToClipBoardButton.Visible = !string.IsNullOrEmpty(text);
-		fileDialog.FileSelected -= OnPathSelected;
-		fileDialog.DirSelected -= OnPathSelected;
-	}
 
 	private void OnSetExeFilePathPressed()
 	{
 		fileDialog.FileMode = FileDialog.FileModeEnum.OpenFile;
-		fileDialog.FileSelected += OnExeFileSelected;
+		currentFileDialogMode = FileDialogMode.ExeFile;
 		fileDialog.Show();
 	}
 
-	private void OnExeFileSelected(string text)
+
+	private void OnFileSelected(string text)
 	{
-		exeFileEdit.Text = text;
-		fileDialog.FileSelected -= OnExeFileSelected;
+		switch (currentFileDialogMode)
+		{
+			case FileDialogMode.AnyPath:
+
+				getPathView.Text = text;
+				copyToClipBoardButton.Visible = !string.IsNullOrEmpty(text);
+
+				break;
+			case FileDialogMode.Cwd:
+				
+				// None
+
+				break;
+			case FileDialogMode.ExeFile:
+				
+				exeFileEdit.Text = text;
+
+				break;
+		}
+	}
+
+	private void OnDirSelected(string text)
+	{
+		switch (currentFileDialogMode)
+		{
+			case FileDialogMode.AnyPath:
+				
+				getPathView.Text = text;
+				copyToClipBoardButton.Visible = !string.IsNullOrEmpty(text);
+
+				break;
+			case FileDialogMode.Cwd:
+				
+				setCwdEdit.Text = text;
+
+				break;
+			case FileDialogMode.ExeFile:
+
+				exeFileEdit.Text = text;
+
+				break;
+		}
 	}
 }
