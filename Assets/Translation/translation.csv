@@ -45,20 +45,46 @@ time_editor_repeat_action_based,По действию,By action
 
 command_editor_save,Сохранить,Save
 command_editor_preset_name_setting,Имя пресета:,Preset name:
-command_editor_input_here,Вставьте вашу консольную команду сюда,Input your terminal command here
+command_editor_input_here,Вставьте аргументы сюда,Input arguments here
 command_editor_text_edit_header,Команда:,Command:
 command_editor_presets,Пресеты:,Presets:
 command_editor_set_cwd,Выбрать рабочую папку,Set Working Dictionary
-command_editor_get_file_path,Получить путь файла,Get File path
+command_editor_get_file_path,Получить путь,Get path
 command_editor_input_name,Имя,Name,
 command_editor_copy,Копировать,Copy 
+command_editor_get_exe_file_path,Выбрать исполняемый файл,Set Executable file
+command_editor_hint,"Это редактор исполнения файлов.
+Предназначено для продвинутых пользователей, кто не боится пользоваться терминалом.
+Редактор позволяет настроить запуск программы или исполнения консольной программы.
+Для его работы необходимо заполнить все три поля:
+1.Исполняемый файл
+2.Аргументы для его исполнения
+3.Папка выполнения (cwd)
+Отслеживать выполнение можно в панели логов. Они включаются в настройках приложения.
+Панель нужно будет развернуть по нажатию кнопки в левом нижнем углу.
+Важно!
+Приложение ожидает завершения исполнения, прежде чем показывать какой-либо вывод.
+Если заданная команда имеет бесконечный или длительный цикл,
+то приложение будет ждать его завершения для отображения вывода.","File Execution Editor (for advanced terminal users)
+Configure an application or console command to run when the timer expires. All three fields are required:
+1. Executable file
+2. Arguments
+3. Working directory (cwd)
+
+Track output via the Logs panel (enable it in Settings, then expand using the bottom-left button).
+
+Note: Output is displayed only after the process exits. Infinite or long-running loops will delay the log output until completion.
+"
 
 settings_title,Настройки,Settings
 settings_debug_log_check,Включить дебаг лог,Enable debug log,
 settings_keep_in_tray_check,Оставлять в трее при закрытии,Enable keep in tray
 settings_language,Язык,Language
+settings_debug_run_on_statup,Запускать при старте системы,Run on system startup
 
 add_editor_add,Добавить,Add
+
+auto_sort_pg_bar_hint,Это отображает сколько осталось до автоматической сортировки таймеров по оставшемуся до истечения времени,It display how much time lasts until auto sort timers by time until expiration
 
 oper_delete,Удалить,Delete
 oper_blockediting,Отключить редактирование,Block editing
@@ -91,6 +117,10 @@ notification_done,Завершить,Done
 debug_log_title,Лог,Log
 debug_log_placeholder,Здесь будет показан результат исполнения ваших команд,Here will be shown output of execution your commands,
 debug_log_clear,Очистить,Clear
+
+
+
+
 
 
 
