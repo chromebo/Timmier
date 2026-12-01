@@ -155,7 +155,6 @@ public partial class TimerCard : PanelContainer, ISaveable
 		links = [timeEditorLink, textEditorLink, addTimeEditorLink, commandEditorLink];
 		overdueButtonCon.Visible = false;
 
-
 		this.SetPhysicsProcess(false);
 
 		nameLabel.MouseEntered += () => nameLabel.Text = $"[u]{data.Name}[/u]";
@@ -607,12 +606,30 @@ public partial class TimerCard : PanelContainer, ISaveable
 	{
 		if (what == NotificationTranslationChanged)
 		{
-			launchStateToTooltipLocale = new()
-			{
-				{TimerData.LaunchState.OneShot,"timer_card_oneshot"},
-				{TimerData.LaunchState.FixedSchedule,"timer_card_fixed_schedule"},
-				{TimerData.LaunchState.ActionBased,"timer_card_action_based"},
-			};
+			UpdateText();
 		}
+	}
+
+
+
+	private void UpdateText()
+	{
+		launchStateToTooltipLocale = new()
+		{
+			{TimerData.LaunchState.OneShot,Tr("timer_card_oneshot")},
+			{TimerData.LaunchState.FixedSchedule,Tr("timer_card_fixed_schedule")},
+			{TimerData.LaunchState.ActionBased,Tr("timer_card_action_based")},
+		};
+
+		// 
+		// Убирает ошибку, когда перевод применялся слишком рано, до назначения data сущности
+		// 
+		if (data == null)
+			return;
+		
+		repeatIcon.TooltipText = launchStateToTooltipLocale[data.CurrentLaunchState];
+		nameLabel.Text = string.IsNullOrEmpty(data.Name) ? Tr("timer_card_base_timer_name") : data.Name;
+		descriptionLabel.Text = string.IsNullOrEmpty(data.Description) ? Tr("timer_card_base_timer_desc") : data.Description;
+		
 	} 
 }
