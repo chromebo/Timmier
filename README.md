@@ -6,6 +6,9 @@
 This is a simple and functional timer aggregator that you can schedule and manage responsibly. 
 Windows and Android support.
 On Windows also app provides the ability to execute console commands when the timer expires.
+
+[![Timmier Demo Video](https://www.youtube.com/watch?v=XNF-i4jkbyY)](https://www.youtube.com/watch?v=XNF-i4jkbyY)
+
 # Quick Start
 - Install Godot (mono) v. 4.7.1
 - Install .NET 9
